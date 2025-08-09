@@ -1,10 +1,11 @@
+import MainGrid from './component/MainGrid';
 import SideBar from './component/MainGrid';
 
 function App() {
 
   return (
     <>
-      <SideBar></SideBar>
+      <MainGrid></MainGrid>
     </>
   )
 }

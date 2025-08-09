@@ -8,11 +8,18 @@ import ListItemText from '@mui/material/ListItemText';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import CalculationList from './CalculationList';
-import Calculator from './Calculator';
+import CalculationForm from './CalculationForm';
+import AddSubgroupButton from './Buttons/addSubgroup';
+import { initialData } from '../initialData';
+import { Button, TextField } from '@mui/material';
 
 const drawerWidth = 220;
 
 export default function MainGrid() {
+    function handleAdd(): void {
+        throw new Error('Function not implemented.');
+    }
+
     return (
         <Box sx={{ display: 'flex', height: '100vh' }}>
             {/* AppBar */}
@@ -52,12 +59,27 @@ export default function MainGrid() {
                 sx={{
                     flexGrow: 1,
                     p: 3,
-                    position: 'relative',                    
-                    overflow: 'hidden', 
+                    position: 'relative',
+                    overflow: 'hidden',
                 }}
             >
                 <Toolbar />
-                <Calculator></Calculator>
+
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, width: '100%' }}>
+                    {initialData.map((item, index) => (
+                        <Box key={index} sx={{ width: 'calc(25% - 8px)' }}>
+                            <CalculationForm />
+                        </Box>
+                    ))}
+                    <Box sx={{ width: 'calc(25% - 8px)' }}>
+                        {/* <Button fullWidth onClick={handleAdd}>
+                            Добавить
+                        </Button> */}
+                        <AddSubgroupButton />
+                    </Box>
+                </Box>
+                {/* <CalculationForm />
+                <AddSubgroupButton /> */}
 
                 {/* Плавающий CalculationList в правом нижнем углу */}
                 <Box

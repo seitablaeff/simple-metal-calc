@@ -1,5 +1,5 @@
 import TextField from '@mui/material/TextField';
-import { Box, Button, Container, Stack, Typography } from '@mui/material';
+import { Box, Button, Stack } from '@mui/material';
 import React, { type KeyboardEvent } from 'react';
 import { addCalculation, submitCalculation } from '../services/calculationService';
 import { useCalcStore } from '../store/store';
@@ -10,7 +10,6 @@ function Calculator() {
     const currExpr = useCalcStore((state) => state.currExpr);
     const title = useCalcStore((state) => state.title);
     const setCurrExpr = useCalcStore((state) => state.setCurrExpr);
-    const setTitle = useCalcStore((state) => state.setTitle);
     const setAllCalculations = useCalcStore((state) => state.setAllCalculations);
 
     const handleChangeExpression = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -19,10 +18,6 @@ function Calculator() {
             setCurrExpr(inputValue);
         }
     }
-
-    const handleChangeTitle = (event: React.ChangeEvent<HTMLInputElement>) => {
-        setTitle(event.target.value);
-    };
 
     const handleKeyDown = async (event: KeyboardEvent<HTMLInputElement>) => {
         if (event.key === 'Enter') {
@@ -33,45 +28,41 @@ function Calculator() {
 
     return (
         <>
-            <Box
-                sx={{
-                    border: '1px solid black',
-                    padding: '16px',
-                    width: '20%'
-                }}
-            >
-                <Stack spacing={1} direction="column">
-                    <TextField
-                        size='small'
-                        value={title}
-                        variant="outlined"
-                        onChange={handleChangeTitle}
-                        label="Название выражения"
-                    />
+            <TextField
+                fullWidth
+                size="small"
+                variant="outlined"
+                label="Выражение"
+                value={currExpr}
+                onChange={handleChangeExpression}
+                onKeyDown={handleKeyDown} /><Box sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 1
+                }}>
+                <Box component="span" sx={{
+                    fontFamily: 'monospace',
+                    fontSize: '0.9rem',
+                    color: 'text.secondary',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis'
+                }}>
+                    = {calcExpr}
+                </Box>
 
-                    <TextField
-                        value={currExpr}
-                        onKeyDown={handleKeyDown}
-                        onChange={handleChangeExpression}
-                        variant="outlined"
-                        label="Выражение"
-                    />
-
-                    <Box display={"flex"} alignItems={"flex-start"}>
-                        <Typography>{calcExpr}</Typography>
-                        <Box ml="auto">
-                            <Button
-                                size='small'
-                                variant="contained"
-                                onClick={async () => {
-                                    submitCalculation(title, currExpr, calcExpr, setAllCalculations);
-                                }}
-                            >
-                                Добавить в бд
-                            </Button>
-                        </Box>
-                    </Box>
-                </Stack>
+                <Button
+                    variant="outlined"
+                    size="small"
+                    onClick={() => submitCalculation(title, currExpr, calcExpr, setAllCalculations)}
+                    sx={{
+                        flexShrink: 0,
+                        textTransform: 'none',
+                        px: 1.5
+                    }}
+                >
+                    Сохранить
+                </Button>
             </Box>
         </>
     );

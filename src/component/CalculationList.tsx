@@ -18,16 +18,16 @@ function CalculationList() {
                 <Table sx={{ minWidth: 50 }} aria-label="simple table">
                     <TableHead>
                         <TableRow>
-                            <TableCell>Выражение</TableCell>
-                            <TableCell>Название</TableCell>
+                            {/* <TableCell>Выражение</TableCell>
+                            <TableCell>Название</TableCell> */}
                             <TableCell>ID</TableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
                     {allExpr.map((element) => (
                         <TableRow key={element.id}>
-                            <TableCell>{element.expression}</TableCell>
-                            <TableCell>{element.title}</TableCell>
+                            {/* <TableCell>{element.expression}</TableCell>
+                            <TableCell>{element.title}</TableCell> */}
                             <TableCell>{element.id}</TableCell>
                         </TableRow>
                     ))}

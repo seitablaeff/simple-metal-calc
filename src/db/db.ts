@@ -22,13 +22,15 @@ interface Calculation {
     result: number,
 }
 
-const db = new Dexie('CalculationsDatabase') as Dexie & {
-    calculations: EntityTable<Calculation, 'id'>
+const db = new Dexie('CalculatorDatabase') as Dexie & {
+    calculations: EntityTable<Calculation, 'id'>,
+    subgroups: EntityTable<Subgroup, 'id'>
 };
 
 db.version(1).stores({
-    calculations: '++id, title, expression, result'
+    calculations: '++id, title, expression, result',
+    subgroups: '++id, title, calculations'
 });
 
-export type { Calculation }
+export type { Calculation, Subgroup }
 export { db }

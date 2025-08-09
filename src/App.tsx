@@ -1,13 +1,10 @@
-import './App.css'
-import CalculationList from './component/CalculationList';
-import Calculator from './component/Calculator';
+import SideBar from './component/MainGrid';
 
 function App() {
 
   return (
     <>
-      <Calculator></Calculator>
-      <CalculationList></CalculationList>
+      <SideBar></SideBar>
     </>
   )
 }

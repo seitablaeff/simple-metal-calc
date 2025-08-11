@@ -41,9 +41,11 @@ export default function MainGrid() {
                     '& .MuiDrawer-paper': { width: drawerWidth },
                 }}
             >
-                <Toolbar />
+                <Toolbar>
+                    <Typography variant="h6">Группы</Typography>
+                </Toolbar>
                 <List>
-                    {['Группа 1', 'Группа 2', 'Группа 3'].map((text) => (
+                    {['11.08.2025', '12.08.2025', '13.08.2025'].map((text) => (
                         <ListItem key={text} disablePadding>
                             <ListItemButton>
                                 <ListItemText primary={text} />

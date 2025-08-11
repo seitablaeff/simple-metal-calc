@@ -3,8 +3,8 @@ import { deleteAllCalculations } from "../db/dbService";
 import { useCalcStore } from "../store/store";
 
 function CalculationList() {
-    const allExpr = useCalcStore((state) => state.allExpr);
-    const setAllCalculations = useCalcStore((state) => state.setAllCalculations);
+    const allExpr = useCalcStore((state) => state.calculations);
+    const setAllCalculations = useCalcStore((state) => state.setCalculations);
 
     const handleDeleteCalculations = () => {
         deleteAllCalculations();

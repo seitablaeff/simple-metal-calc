@@ -1,83 +1,94 @@
 import { create } from 'zustand';
-import type { Calculation, Subgroup } from '../db/db';
+import { db, type Calculation, type Subgroup } from '../db/db';
 import { getAllCalculations } from '../db/dbService';
 import { initialData } from '../initialData';
 
 interface CalcStoreState {
-  calculations: Calculation[];
+    calculations: Calculation[];
 
-  // Загрузка всех вычислений
-  setCalculations: () => Promise<void>;
+    // Загрузка всех вычислений
+    setCalculations: () => Promise<void>;
+    updateCalculations: (id: string, new_data: Calculation) => Promise<void>;
 
-  // Обновление данных по id
-  setExpression: (id: string, expression: string) => void;
-  setTitle: (id: string, title: string) => void;
-  setResult: (id: string, result: number) => void;
+    // Обновление данных по id
+    setExpression: (id: string, expression: string) => void;
+    setTitle: (id: string, title: string) => void;
+    setResult: (id: string, result: number) => void;
 
-  // Получение данных по id
-  getTitle: (id: string) => string;
-  getExpression: (id: string) => string;
-  getResult: (id: string) => number;
+    // Получение данных по id
+    getTitle: (id: string) => string;
+    getExpression: (id: string) => string;
+    getResult: (id: string) => number;
 }
 
 const useCalcStore = create<CalcStoreState>((set, get) => ({
-  calculations: initialData,
+    calculations: initialData,
 
-  setCalculations: async () => {
-    const calculations = await getAllCalculations();
-    set({ calculations });
-  },
+    setCalculations: async () => {
+        const calculations = await getAllCalculations();
+        set({ calculations });
+    },
 
-  setTitle: (id: string, title: string) => {
-    // const state = get();
-    // const updated = state.calculations.map(calc =>
-    //   calc.id === id ? { ...calc, title } : calc
-    // );
-    // set({ calculations: updated });
-  },
+    updateCalculations: async (id: string, new_data: Calculation) => {
+        db.calculations.update(id, {...new_data});
+    },
 
-  setExpression: (id: string, expression: string) => {
-    // const state = get();
-    // const updated = state.calculations.map(calc =>
-    //   calc.id === id ? { ...calc, expression } : calc
-    // );
-    // set({ calculations: updated });
-  },
+    setTitle: (id: string, new_title: string) => {
+        const state = get();
+        let updatedCaclulations = state.calculations.map(calc =>
+            calc.id === id
+                ? { ...calc, title: new_title }
+                : calc
+        )
+        set({ calculations: updatedCaclulations })
+    },
 
-  setResult: (id: string, result: number) => {
-    // const state = get();
-    // const updated = state.calculations.map(calc =>
-    //   calc.id === id ? { ...calc, result } : calc
-    // );
-    // set({ calculations: updated });
-  },
+    setExpression: (id: string, new_expression: string) => {
+        const state = get();
+        let updatedCaclulations = state.calculations.map(calc =>
+            calc.id === id
+                ? { ...calc, expression: new_expression }
+                : calc
+        )
+        set({ calculations: updatedCaclulations })
+    },
 
-  getTitle: (id: string) => {
-    return get().calculations.find(calc => calc.id === id)?.title || '';
-  },
+    setResult: (id: string, new_result: number) => {
+        const state = get();
+        let updatedCaclulations = state.calculations.map(calc =>
+            calc.id === id
+                ? { ...calc, result: new_result }
+                : calc
+        )
+        set({ calculations: updatedCaclulations })
+    },
 
-  getExpression: (id: string) => {
-    return get().calculations.find(calc => calc.id === id)?.expression || '';
-  },
+    getTitle: (id: string) => {
+        return get().calculations.find(calc => calc.id === id)?.title || '';
+    },
 
-  getResult: (id: string) => {
-    return get().calculations.find(calc => calc.id === id)?.result || 0;
-  }
+    getExpression: (id: string) => {
+        return get().calculations.find(calc => calc.id === id)?.expression || '';
+    },
+
+    getResult: (id: string) => {
+        return get().calculations.find(calc => calc.id === id)?.result || 0;
+    }
 }));
 
 // --- Второй store ---
 interface SubgroupsState {
-  Subgroups: Subgroup[];
-  currSubgroup: unknown;
-  setCurrSubgroup: (subgroup: Subgroup) => void;
+    Subgroups: Subgroup[];
+    currSubgroup: unknown;
+    setCurrSubgroup: (subgroup: Subgroup) => void;
 }
 
 const useSubsStore = create<SubgroupsState>((set) => ({
-  Subgroups: [],
-  currSubgroup: "",
-  setCurrSubgroup: (subgroup: Subgroup) => {
-    set({ currSubgroup: subgroup });
-  }
+    Subgroups: [],
+    currSubgroup: "",
+    setCurrSubgroup: (subgroup: Subgroup) => {
+        set({ currSubgroup: subgroup });
+    }
 }));
 
 // Загружаем данные при старте

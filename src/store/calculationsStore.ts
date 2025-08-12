@@ -8,7 +8,7 @@ interface CalcStoreState {
 
     // Загрузка всех вычислений
     setCalculations: () => Promise<void>;
-    updateCalculations: (id: string, new_data: Calculation) => Promise<void>;
+    updateCalculations: (id: string, target_field: string, new_data: any) => Promise<void>;
 
     // Обновление данных по id
     setExpression: (id: string, expression: string) => void;
@@ -29,8 +29,18 @@ const useCalcStore = create<CalcStoreState>((set, get) => ({
         set({ calculations });
     },
 
-    updateCalculations: async (id: string, new_data: Calculation) => {
-        db.calculations.update(id, {...new_data});
+    updateCalculations: async (id: string, target_field: string, new_data: any) => {
+        switch (target_field) {
+            case "title":
+                db.calculations.update(id, { title: new_data });
+                break;
+            case "expression":
+                db.calculations.update(id, { expression: new_data });
+                break;
+            case "result":
+                db.calculations.update(id, { result: new_data });
+                break;
+        }
     },
 
     setTitle: (id: string, new_title: string) => {
@@ -41,6 +51,7 @@ const useCalcStore = create<CalcStoreState>((set, get) => ({
                 : calc
         )
         set({ calculations: updatedCaclulations })
+        state.updateCalculations(id, "title", new_title);
     },
 
     setExpression: (id: string, new_expression: string) => {
@@ -51,6 +62,7 @@ const useCalcStore = create<CalcStoreState>((set, get) => ({
                 : calc
         )
         set({ calculations: updatedCaclulations })
+        state.updateCalculations(id, "expression", new_expression);
     },
 
     setResult: (id: string, new_result: number) => {
@@ -61,6 +73,7 @@ const useCalcStore = create<CalcStoreState>((set, get) => ({
                 : calc
         )
         set({ calculations: updatedCaclulations })
+        state.updateCalculations(id, "result", new_result);
     },
 
     getTitle: (id: string) => {
@@ -76,22 +89,7 @@ const useCalcStore = create<CalcStoreState>((set, get) => ({
     }
 }));
 
-// --- Второй store ---
-interface SubgroupsState {
-    Subgroups: Subgroup[];
-    currSubgroup: unknown;
-    setCurrSubgroup: (subgroup: Subgroup) => void;
-}
-
-const useSubsStore = create<SubgroupsState>((set) => ({
-    Subgroups: [],
-    currSubgroup: "",
-    setCurrSubgroup: (subgroup: Subgroup) => {
-        set({ currSubgroup: subgroup });
-    }
-}));
-
 // Загружаем данные при старте
 useCalcStore.getState().setCalculations();
 
-export { useCalcStore, useSubsStore };
+export default useCalcStore ;

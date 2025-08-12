@@ -1,5 +1,5 @@
 import { Stack, TextField } from "@mui/material";
-import { useCalcStore } from "../store/store";
+import { useCalcStore } from "../store/calculationsStore";
 import Calculator from "./Calculator";
 
 function CalculationForm() {

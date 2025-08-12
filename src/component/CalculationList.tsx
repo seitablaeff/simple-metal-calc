@@ -1,6 +1,6 @@
 import { TableContainer, Paper, Table, TableHead, TableRow, TableCell, TableBody, Button } from "@mui/material";
 import { deleteAllCalculations } from "../db/dbService";
-import { useCalcStore } from "../store/store";
+import { useCalcStore } from "../store/calculationsStore";
 
 function CalculationList() {
     const allExpr = useCalcStore((state) => state.calculations);

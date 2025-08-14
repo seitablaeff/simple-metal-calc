@@ -16,10 +16,10 @@ export async function deleteAllSubgroups() {
   return await db.subgroups.clear()  
 }
 
-// export async function getAllGroups() {
-//   return await db.groups.toArray();  
-// }
+export async function getAllGroups() {
+  return await db.groups.toArray();  
+}
 
-// export async function deleteAllGroups() {
-//   return await db.groups.clear()  
-// }
+export async function deleteAllGroups() {
+  return await db.groups.clear()  
+}

@@ -3,16 +3,15 @@ import AppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { Button, Divider, IconButton, List, ListItemButton, ListItemIcon, ListItemText, Paper, styled } from '@mui/material';
-import React from 'react';
-import FolderIcon from '@mui/icons-material/Folder';
-import AddIcon from '@mui/icons-material/Add';
-import DeleteIcon from '@mui/icons-material/Delete';
+import { Divider, Paper, styled } from '@mui/material';
 import CalculationItem from './CalculationItem';
-import GroupList from './GroupList';
+import AddGroupButton from './buttons/AddGroupButton';
+import AddSubgroupButton from './buttons/AddSubgroupButton';
+import GroupList from './lists/GroupList';
 
 const drawerWidth = 220;
 
+// TODO убрать SubgroupItem paper в отдельный элемент или вернутся к дефолтным стилям
 const SubgroupItem = styled(Paper)(({ theme }) => ({
     ...theme.typography.body2,
     textAlign: 'center',
@@ -25,6 +24,8 @@ const SubgroupItem = styled(Paper)(({ theme }) => ({
 //     title: string
 // }
 
+// TODO подготовить initialData по группам, подгруппам и вычислениям
+// TODO удалить весь мусор с компонентов
 const allSubgroups = [
     { id: "1", groupId: 1, title: "Заказ 1" },
     { id: "2", groupId: 1, title: "Заказ 2" },
@@ -32,20 +33,6 @@ const allSubgroups = [
     { id: "4", groupId: 2, title: "Заказ 4" },
     { id: "5", groupId: 1, title: "Заказ 5" },
     { id: "6", groupId: 1, title: "Заказ 6" },
-]
-
-// interface Group {
-//     id: string,
-//     title: string,
-// }
-
-const allGroups = [
-    { id: "1", title: "Заказ 1" },
-    { id: "2", title: "Заказ 2" },
-    { id: "3", title: "Заказ 3" },
-    { id: "4", title: "Заказ 4" },
-    { id: "5", title: "Заказ 5" },
-    { id: "6", title: "Заказ 6" },
 ]
 
 // interface Calculation {
@@ -66,23 +53,6 @@ const allCalculations = [
 ]
 
 export default function AppLayout() {
-    const [selectedIndex, setSelectedIndex] = React.useState(1);
-
-    // переключение групп
-    const handleListItemClick = (_event: React.MouseEvent, groupId: number) => {
-        setSelectedIndex(groupId);
-    };
-
-    // добавление групп 
-    function handleAdd(): void {
-        // TODO обращение к дб - создание нового Group
-        throw new Error('Function not implemented.');
-    }
-
-    function handleAddSubgroup(): void {
-        throw new Error('Function not implemented.');
-    }
-
     return (
         <Box sx={{ display: 'flex', height: '100vh' }}>
             {/* AppBar */}
@@ -99,26 +69,14 @@ export default function AppLayout() {
                     <Typography variant="h6" color="black">
                         Калькулятор вложенных вычислений
                     </Typography>
-
                     {/* Этот Box займёт всё свободное пространство */}
                     <Box sx={{ flexGrow: 1 }} />
-
-                    {/* Кнопка справа */}
-                    <Button
-                        variant="contained"
-                        startIcon={<AddIcon />}
-                        onClick={handleAddSubgroup}
-                        sx={{
-                            textTransform: 'none',
-                            borderRadius: 1,
-                        }}
-                    >
-                        Добавить подгруппу
-                    </Button>
+                    {/* TODO BE добавить функционал кнопки Добавить подгруппу */}
+                    <AddSubgroupButton />
                 </Toolbar>
             </AppBar>
 
-            {/* Левое меню */}
+            {/* TODO FE создать отдельный компонент для Drawer и левого меню */}
             <Drawer
                 variant="permanent"
                 anchor="left"
@@ -130,21 +88,8 @@ export default function AppLayout() {
                 <Toolbar>
                     <Typography variant="h6">Группы</Typography>
                 </Toolbar>
-
                 {/* кнопка Добавить группу */}
-                <Button
-                    variant="contained"
-                    fullWidth
-                    startIcon={<AddIcon />}
-                    onClick={handleAdd}
-                    sx={{
-                        textTransform: 'none', // чтобы текст не был ВСЕ ЗАГЛАВНЫЕ
-                        borderRadius: 1,
-                    }}
-                >
-                    Добавить группу
-                </Button>
-
+                <AddGroupButton/>
                 {/* Список всех групп */}
                 <GroupList />
             </Drawer>
@@ -164,7 +109,7 @@ export default function AppLayout() {
                 <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, width: '100%' }}>
                     {/* Бокс для подгрупп */}
                     <Box sx={{ width: 'calc(33% - 8px)', minWidth: 300 }}>
-                        {/* дефолтный элемент для списка подгрупп length < 1 */}
+                        {/* TODO сделать DefaultSubgroupItem компонентом, наверное - дефолтный элемент для списка подгрупп length < 1 */}
                         <SubgroupItem>
                             <Typography variant="h6" gutterBottom>Подгруппы</Typography>
                             <Typography variant="body2" color="text.secondary">
@@ -173,7 +118,7 @@ export default function AppLayout() {
                         </SubgroupItem>
                     </Box>
 
-                    {/* Подгруппы */}
+                    {/* TODO Добавить SubgroupsList¿ для лучшего отображение подгрупп */}
                     {allSubgroups.map((item) => (
                         <Box key={item.id} sx={{ width: 'calc(33% - 8px)', minWidth: 300 }}>
                             <SubgroupItem>

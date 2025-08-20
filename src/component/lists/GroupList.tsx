@@ -1,8 +1,8 @@
 import { List, ListItemButton, ListItemIcon, ListItemText } from "@mui/material";
-import { getAllGroups } from "../db/dbService";
 import FolderIcon from '@mui/icons-material/Folder';
 import React, { useEffect } from "react";
-import { type Group } from "../db/db";
+import { getAllGroups } from "../../db/dbService";
+import type { Group } from "../../db/db";
 
 function GroupList() {
     const [selectedIndex, setSelectedIndex] = React.useState("");
@@ -15,6 +15,7 @@ function GroupList() {
         })();
     }, []);
 
+    // TODO BE добавить логику переключения групп
     const handleListItemClick = (_event: React.MouseEvent, groupId: string) => {
         setSelectedIndex(groupId);
     };
@@ -25,7 +26,7 @@ function GroupList() {
                 <ListItemButton
                     key={group.id}
                     selected={selectedIndex === group.id}
-                    onClick={(event) => handleListItemClick(event, group.id)} // TODO логика добавления групп
+                    onClick={(event) => handleListItemClick(event, group.id)} 
                 >
                     <ListItemIcon>
                         <FolderIcon />

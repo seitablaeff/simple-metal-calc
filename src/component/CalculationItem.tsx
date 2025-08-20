@@ -1,5 +1,5 @@
 import { Box, Typography, IconButton } from "@mui/material"
-import DeleteIcon from '@mui/icons-material/Delete'; 
+import DeleteCalculationButton from "./buttons/DeleteCalculationButton";
 
 interface CalculationItemProps {
     id: string,
@@ -7,6 +7,10 @@ interface CalculationItemProps {
     expression: string,
     result: number
 }
+
+// TODO BE добавить логику изменения названия
+// TODO BE добавить логику изменения выражения 
+// TODO BE добавить логику подсчитывания результата
 
 function CalculationItem({ id, title, expression, result }: CalculationItemProps) {
     return (
@@ -32,9 +36,8 @@ function CalculationItem({ id, title, expression, result }: CalculationItemProps
                 <Typography variant="body2" color="primary">
                     {result}
                 </Typography>
-                <IconButton size="small" onClick={() => console.log('delete', id)}>
-                    <DeleteIcon fontSize="small" />
-                </IconButton>
+                {/* кнопка Удалить вычисление */}
+                <DeleteCalculationButton/>
             </Box>
         </Box>
     );

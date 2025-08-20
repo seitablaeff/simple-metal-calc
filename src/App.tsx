@@ -1,10 +1,13 @@
-import MainGrid from './component/MainGrid';
+import { CssBaseline } from '@mui/material';
+import AppLayout from './component/AppLayout';
 
 function App() {
 
   return (
     <>
-      <MainGrid></MainGrid>
+    <CssBaseline>
+      <AppLayout />
+    </CssBaseline>
     </>
   )
 }

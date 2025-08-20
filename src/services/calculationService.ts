@@ -1,5 +1,4 @@
 import { create, all } from 'mathjs';
-import { db } from '../db/db';
 
 const math = create(all);
 const parser = math.parser();
@@ -33,18 +32,4 @@ export function mathEvaluate(expression: string) {
 
         return Number(result);
     }
-}
-
-export async function submitCalculation(
-    title: string,
-    currExpr: string,
-    calcExpr: number,
-    setAllCalculations: () => Promise<void>
-) {
-    await addCalculation(title, currExpr, calcExpr);
-    await setAllCalculations();
-}
-
-export async function addCalculation(title: string, expression: string, result: number) {
-    await db.calculations.add({ title, expression, result });
 }

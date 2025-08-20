@@ -4,19 +4,19 @@ import Dexie, { type EntityTable } from 'dexie';
 interface Group {
     id: string,
     title: string,
-    subgroups: Array<Subgroup>
 }
 
 // группы вычислений (заказ)
 interface Subgroup {
     id: string,
-    title: string,
-    calculations: Array<Calculation>,
+    groupId: string,
+    title: string
 }
 
 // вычисление - выражение, результат и тд.
 interface Calculation {
     id: string,
+    subgroupId: string,
     title: string,
     expression: string,
     result: number,
@@ -29,9 +29,9 @@ const db = new Dexie('CalculatorDatabase') as Dexie & {
 };
 
 db.version(1).stores({
-    calculations: '++id, title, expression, result',
-    subgroups: '++id, title, calculations',
-    groups: '++id, title, subgroups',
+    calculations: '++id, subgroupId, title, expression, result',
+    subgroups: '++id, groupId, title',
+    groups: '++id, title',
 });
 
 export type { Calculation, Subgroup, Group }

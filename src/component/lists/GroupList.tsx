@@ -1,22 +1,21 @@
 import { List, ListItemButton, ListItemIcon, ListItemText } from "@mui/material";
 import FolderIcon from '@mui/icons-material/Folder';
 import React, { useEffect } from "react";
-import { getAllGroups } from "../../db/dbService";
-import type { Group } from "../../db/db";
+import useMainStore from "../../store/store";
 
 function GroupList() {
-    const [selectedIndex, setSelectedIndex] = React.useState("");
-    const [allGroups, setAllGroups] = React.useState<Group[]>([]);
+    const [selectedIndex, setSelectedIndex] = React.useState(0);
+    const allGroups = useMainStore((state) => state.groups);
+    const setAllGroups= useMainStore((state) => state.setAllGroups);
 
     useEffect(() => {
         (async () => {
-            const newGroups = await getAllGroups();
-            setAllGroups(newGroups);
+            setAllGroups();
         })();
     }, []);
 
     // TODO BE добавить логику переключения групп
-    const handleListItemClick = (_event: React.MouseEvent, groupId: string) => {
+    const handleListItemClick = (_event: React.MouseEvent, groupId: number) => {
         setSelectedIndex(groupId);
     };
 

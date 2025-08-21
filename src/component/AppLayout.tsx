@@ -11,7 +11,7 @@ import GroupList from './lists/GroupList';
 
 const drawerWidth = 220;
 
-// TODO убрать SubgroupItem paper в отдельный элемент или вернутся к дефолтным стилям
+// TODO FE убрать SubgroupItem paper в отдельный элемент или вернутся к дефолтным стилям
 const SubgroupItem = styled(Paper)(({ theme }) => ({
     ...theme.typography.body2,
     textAlign: 'center',
@@ -24,8 +24,8 @@ const SubgroupItem = styled(Paper)(({ theme }) => ({
 //     title: string
 // }
 
-// TODO подготовить initialData по группам, подгруппам и вычислениям
-// TODO удалить весь мусор с компонентов
+// TODO BE подготовить initialData по группам, подгруппам и вычислениям
+// TODO BE удалить весь мусор с компонентов
 const allSubgroups = [
     { id: "1", groupId: 1, title: "Заказ 1" },
     { id: "2", groupId: 1, title: "Заказ 2" },
@@ -89,7 +89,7 @@ export default function AppLayout() {
                     <Typography variant="h6">Группы</Typography>
                 </Toolbar>
                 {/* кнопка Добавить группу */}
-                <AddGroupButton/>
+                <AddGroupButton />
                 {/* Список всех групп */}
                 <GroupList />
             </Drawer>
@@ -109,7 +109,7 @@ export default function AppLayout() {
                 <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, width: '100%' }}>
                     {/* Бокс для подгрупп */}
                     <Box sx={{ width: 'calc(33% - 8px)', minWidth: 300 }}>
-                        {/* TODO сделать DefaultSubgroupItem компонентом, наверное - дефолтный элемент для списка подгрупп length < 1 */}
+                        {/* TODO BE_FEсделать DefaultSubgroupItem компонентом, наверное - дефолтный элемент для списка подгрупп length < 1 */}
                         <SubgroupItem>
                             <Typography variant="h6" gutterBottom>Подгруппы</Typography>
                             <Typography variant="body2" color="text.secondary">
@@ -118,7 +118,7 @@ export default function AppLayout() {
                         </SubgroupItem>
                     </Box>
 
-                    {/* TODO Добавить SubgroupsList¿ для лучшего отображение подгрупп */}
+                    {/* TODO FE Добавить SubgroupsList¿ для лучшего отображение подгрупп */}
                     {allSubgroups.map((item) => (
                         <Box key={item.id} sx={{ width: 'calc(33% - 8px)', minWidth: 300 }}>
                             <SubgroupItem>

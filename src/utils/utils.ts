@@ -15,7 +15,7 @@ export const isValidInput = (value: string): boolean => {
  *
  * Полезно для onChange, когда нужно решить — обновлять state или нет
  */
-export const allowInput = (currentValue: string, newValue: string): boolean => {
+export const allowInput = ( newValue: string): boolean => {
   // Если новое значение пустое — разрешаем
   if (newValue === '') return true;
 

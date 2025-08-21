@@ -2,20 +2,22 @@ import Dexie, { type EntityTable } from 'dexie';
 
 // глобальные группы (день недели)
 interface Group {
-    id: string,
+    id: number,
     title: string,
 }
 
+type NewGroup = Omit<Group, 'id'>;
+
 // группы вычислений (заказ)
 interface Subgroup {
-    id: string,
+    id: number,
     groupId: string,
     title: string
 }
 
 // вычисление - выражение, результат и тд.
 interface Calculation {
-    id: string,
+    id: number,
     subgroupId: string,
     title: string,
     expression: string,
@@ -34,5 +36,5 @@ db.version(1).stores({
     groups: '++id, title',
 });
 
-export type { Calculation, Subgroup, Group }
+export type { Calculation, Subgroup, Group, NewGroup}
 export { db }

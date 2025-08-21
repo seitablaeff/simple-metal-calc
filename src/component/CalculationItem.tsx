@@ -1,5 +1,4 @@
-import { Box, Typography, IconButton } from "@mui/material"
-import DeleteCalculationButton from "./buttons/DeleteCalculationButton";
+import { Box, TextField, Stack, Typography } from "@mui/material"
 
 interface CalculationItemProps {
     id: string,
@@ -13,33 +12,52 @@ interface CalculationItemProps {
 // TODO BE добавить логику подсчитывания результата
 
 function CalculationItem({ id, title, expression, result }: CalculationItemProps) {
-    return (
-        <Box
-            key={id}
-            sx={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                mb: 1,
-            }}
-        >
-            <Box>
-                <Typography variant="body2" fontWeight={500}>
-                    {title}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                    {expression}
-                </Typography>
-            </Box>
+    function handleChangeTitle(): void {
+        // TODO BE добавить логику изменения названия
+    }
 
-            <Box display="flex" alignItems="center" gap={1}>
-                <Typography variant="body2" color="primary">
-                    {result}
-                </Typography>
-                {/* кнопка Удалить вычисление */}
-                <DeleteCalculationButton/>
+    const handleKeyDown = async () => {
+        // TODO BE при нажатии enter - подтвреждение вычисления и смена фокуса
+        // if (event.key === 'Enter') {
+        //     await addCalculation(title, currExpr, calcExpr);
+        //     await setAllCalculations();
+        // }
+    };
+
+    function handleChangeExpression(): void {
+        // TODO BE добавить логику изменения выражения и перерисовки
+    }
+
+    return (
+        <>
+            <Box
+                key={id}
+                sx={{
+                    padding: '16px',
+                    width: '100%'
+                }}
+            >
+                <Stack spacing={1} direction="column">
+                    <TextField
+                        size='small'
+                        value={title}
+                        variant="standard"
+                        onChange={handleChangeTitle}
+                        label="Название выражения"
+                    />
+
+                    <TextField
+                        value={expression}
+                        onKeyDown={handleKeyDown}
+                        onChange={handleChangeExpression}
+                        variant="outlined"
+                        label="Выражение"
+                    />
+                    <Typography>{result}</Typography>
+                </Stack>
             </Box>
-        </Box>
+        </>
+
     );
 }
 

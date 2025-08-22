@@ -2,10 +2,12 @@ import { Button, Dialog, DialogActions, DialogContent, DialogContentText, Dialog
 import AddIcon from '@mui/icons-material/Add';
 import { useState } from "react";
 import { addGroupToDb } from "../../services/dbService";
+import useMainStore from "../../store/store";
 
 function AddGroupButton() {
   const [open, setOpen] = useState(false);
-  const [title, setTitle] = useState(''); // <-- состояние для ввода
+  const [title, setTitle] = useState('');
+  const loadGroups= useMainStore((state) => state.loadGroups);
 
   const handleClickOpen = () => {
     // При открытии диалога — устанавливаем дату по умолчанию
@@ -21,7 +23,8 @@ function AddGroupButton() {
     // Используем то, что ввёл пользователь (или дата, если не менял)
     if (title.trim()) {
       addGroupToDb({ title });
-      handleClose(); // Закрываем диалог после добавления
+      loadGroups();
+      handleClose(); 
     }
   };
 

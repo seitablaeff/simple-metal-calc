@@ -1,7 +1,8 @@
 import { Box, TextField, Stack, Typography } from "@mui/material"
+import DeleteCalculationButton from "./buttons/DeleteCalculationButton";
 
 interface CalculationItemProps {
-    id: string,
+    id: number,
     title: string,
     expression: string,
     result: number
@@ -33,27 +34,50 @@ function CalculationItem({ id, title, expression, result }: CalculationItemProps
             <Box
                 key={id}
                 sx={{
-                    padding: '16px',
-                    width: '100%'
+                    p: 1.5,
+                    width: '100%',
+                    borderRadius: 1,
+                    position: 'relative', // для позиционирования кнопки удаления
+                    "&:hover": {
+                        bgcolor: 'action.hover',
+                    }
                 }}
             >
+                {/* Кнопка удаления — в правом верхнем углу */}
+                <Box sx={{ position: 'absolute', top: 8, right: 8, zIndex: 1 }}>
+                    <DeleteCalculationButton />
+                </Box>
+
                 <Stack spacing={1} direction="column">
+                    {/* Название — прибито слева */}
                     <TextField
-                        size='small'
+                        size="small"
                         value={title}
                         variant="standard"
                         onChange={handleChangeTitle}
-                        label="Название выражения"
+                        sx={{ bgcolor: 'background.paper', width: 'fit-content' }}
                     />
 
-                    <TextField
-                        value={expression}
-                        onKeyDown={handleKeyDown}
-                        onChange={handleChangeExpression}
-                        variant="outlined"
-                        label="Выражение"
-                    />
-                    <Typography>{result}</Typography>
+                    {/* Выражение и результат в одной строке */}
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        <TextField
+                            value={expression}
+                            variant="outlined"
+                            onChange={handleChangeExpression}
+                            onKeyDown={handleKeyDown}
+                            sx={{
+                                bgcolor: 'background.paper',
+                                flexGrow: 1,
+                                '& .MuiInputBase-input': {
+                                    fontSize: '20px', // или '0.875rem', '14px', '16px' и т.д.
+                                    py: '8px',        // можно подогнать вертикальные отступы
+                                },
+                            }}
+                        />
+                        <Typography variant="body2" color="blue" noWrap fontSize={25}>
+                            {result} ₽
+                        </Typography>
+                    </Box>
                 </Stack>
             </Box>
         </>

@@ -1,6 +1,6 @@
 import { create } from "zustand";
-import type { Calculation, Group } from "../db/db";
-import { getAllCalculations, getAllGroups, setDbCalculationTitle } from "../services/dbService";
+import type { Calculation, Group, Subgroup } from "../db/db";
+import { getAllCalculations, getAllGroups, getAllSubgroups, setDbCalculationTitle } from "../services/dbService";
 
 interface MainStore {
     // groups: Group[],
@@ -16,20 +16,31 @@ interface MainStore {
     // TODO функция setExpression должна обновлять выражение и в компоненте, и в бд
     // все вычисления, взятые из бд
     calculations: Calculation[],
-    groups: Group[]
+    subgroups: Subgroup[],
+    groups: Group[],
+    selectedGroupId: number,
+    setSelectedGroup: (groupId: number) => void, 
     // загружает вычисления в calculations
-    setAllCalculations: () => void,
-    setAllGroups: () => void,
+    loadCalculations: () => void,
+    loadSubgroups: () => void,
+    loadGroups: () => void,
     // меняет название у вычисления по id
     setCalculationTitle: (calculationId: number, new_title: string) => void,
     // addCalculation: () => void,
     // deleteCalculation: () => void,
+    drawerWidth: number
 }
 
 const useMainStore = create<MainStore>((set, get) => ({
     calculations: [],
+    subgroups: [],
     groups: [],
     calculationTitle: "Введите вычисление",
+    drawerWidth: 240,
+    selectedGroupId: 1,
+    setSelectedGroup: (groupId: number) => {
+        set({ selectedGroupId: groupId })
+    },
     setCalculationTitle: (calculationId: number, newTitle: string) => {
         setDbCalculationTitle(calculationId, newTitle);
         const updatedCalculations = get().calculations.map((calc) =>
@@ -39,13 +50,19 @@ const useMainStore = create<MainStore>((set, get) => ({
         );
         set({ calculations: updatedCalculations });
     },
-    setAllCalculations: async () => {
+    loadCalculations: async () => {
         let new_calculations = await getAllCalculations()
         set({ calculations: new_calculations })
     },
-    setAllGroups: async () => {
+    loadGroups: async () => {
         let new_groups = await getAllGroups()
         set({ groups: new_groups })
+        return new_groups;
+    },
+    loadSubgroups: async () => {
+        let new_subgroups = await getAllSubgroups()
+        set({ subgroups: new_subgroups })
+        return new_subgroups;
     }
 }));
 

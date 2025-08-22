@@ -1,9 +1,10 @@
 import { Button } from "@mui/material";
 import AddIcon from '@mui/icons-material/Add';
+import { addSubgroupToDb } from "../../services/dbService";
 
 function AddSubgroupButton() {
     function handleAddSubgroup(): void {
-        throw new Error("Function not implemented.");
+        // await addSubgroupToDb();
     }
 
     return (

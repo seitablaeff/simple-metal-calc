@@ -11,14 +11,16 @@ type NewGroup = Omit<Group, 'id'>;
 // группы вычислений (заказ)
 interface Subgroup {
     id: number,
-    groupId: string,
+    groupId: number,
     title: string
 }
+
+type NewSubgroup = Omit<Subgroup, 'id'>;
 
 // вычисление - выражение, результат и тд.
 interface Calculation {
     id: number,
-    subgroupId: string,
+    subgroupId: number,
     title: string,
     expression: string,
     result: number,
@@ -36,5 +38,5 @@ db.version(1).stores({
     groups: '++id, title',
 });
 
-export type { Calculation, Subgroup, Group, NewGroup}
+export type { Calculation, Subgroup, Group, NewGroup, NewSubgroup }
 export { db }

@@ -4,12 +4,12 @@ import useMainStore from './store/store';
 import { useEffect } from 'react';
 
 function App() {
-  const setAllCalculations = useMainStore((state) => state.setAllCalculations);
-  const setAllGroups= useMainStore((state) => state.setAllGroups);
+  const loadCalculations = useMainStore((state) => state.loadCalculations);
+  const loadGroups= useMainStore((state) => state.loadGroups);
 
   useEffect(() => {
-    setAllCalculations();
-    setAllGroups();
+    loadCalculations();
+    loadGroups();
   }, []);
   
 

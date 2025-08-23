@@ -18,17 +18,16 @@ function SubgroupItem({ subgroupId }: SubgroupItemsProps) {
     const calculations = useMainStore((state) => state.calculations);
     const subgroups = useMainStore((state) => state.subgroups);
 
-    const currSubgroup = subgroups.find(sub => sub.id === subgroupId) ;
+    const currSubgroup = subgroups.find(sub => sub.id === subgroupId);
     return (
         <Box key={subgroupId} sx={{ width: 'calc(33% - 8px)', minWidth: 300 }}>
             <SubgroupPaper>
                 {/* Заголовок */}
                 <Typography variant="h6">
-                    {currSubgroup?.title }
+                    {currSubgroup?.title}
                 </Typography>
-
+                <DeleteSubgroupButton subgroupId={subgroupId} />
                 <Divider sx={{ my: 1 }} />
-                <DeleteSubgroupButton subgroupId={subgroupId}/>
 
                 {/* Список вычислений */}
                 {calculations
@@ -42,7 +41,7 @@ function SubgroupItem({ subgroupId }: SubgroupItemsProps) {
                             result={calc.result}
                         />
                     ))}
-                <AddCalculationButton />
+                <AddCalculationButton subgroupId={subgroupId} />
             </SubgroupPaper>
         </Box>
     );

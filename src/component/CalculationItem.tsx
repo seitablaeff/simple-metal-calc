@@ -45,7 +45,7 @@ function CalculationItem({ id, title, expression, result }: CalculationItemProps
             >
                 {/* Кнопка удаления — в правом верхнем углу */}
                 <Box sx={{ position: 'absolute', top: 8, right: 8, zIndex: 1 }}>
-                    <DeleteCalculationButton />
+                    <DeleteCalculationButton calculationId={id} />
                 </Box>
 
                 <Stack spacing={1} direction="column">

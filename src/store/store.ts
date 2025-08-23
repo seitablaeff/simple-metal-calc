@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import type { Calculation, Group, Subgroup } from "../db/db";
-import { getAllCalculations, getAllGroups, getAllSubgroups, setDbCalculationTitle } from "../services/dbService";
+import { getAllCalculations, getAllGroups, getAllSubgroups, setDbCalculationTitle, addCalculationToDB, deleteCalculationFromDB } from "../services/dbService";
 
 interface MainStore {
     // groups: Group[],
@@ -26,8 +26,10 @@ interface MainStore {
     loadGroups: () => void,
     // меняет название у вычисления по id
     setCalculationTitle: (calculationId: number, new_title: string) => void,
-    // addCalculation: () => void,
-    // deleteCalculation: () => void,
+    // добавляет новое вычисление
+    addCalculation: (subgroupId: number, title: string, expression: string, result: number) => void,
+    // удаляет вычисление
+    deleteCalculation: (calculationId: number) => void,
     drawerWidth: number
 }
 
@@ -49,6 +51,21 @@ const useMainStore = create<MainStore>((set, get) => ({
                 : calc                        
         );
         set({ calculations: updatedCalculations });
+    },
+    addCalculation: async (subgroupId: number, title: string, expression: string, result: number) => {
+        const newCalculation = await addCalculationToDB({
+            subgroupId,
+            title,
+            expression,
+            result
+        });
+        // Обновляем состояние после добавления
+        await get().loadCalculations();
+    },
+    deleteCalculation: async (calculationId: number) => {
+        await deleteCalculationFromDB(calculationId);
+        // Обновляем состояние после удаления
+        await get().loadCalculations();
     },
     loadCalculations: async () => {
         let new_calculations = await getAllCalculations()

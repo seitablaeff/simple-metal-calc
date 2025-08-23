@@ -4,20 +4,26 @@ import SubgroupItem from "../SubgroupItem"
 
 function SubgroupList() {
     const subgroups = useMainStore((state) => state.subgroups);
-    const selectedGroupId = useMainStore((state)=> state.selectedGroupId);
+    const selectedGroupId = useMainStore((state) => state.selectedGroupId);
 
-    const selectedSubgroups = subgroups.filter(sub => {
-        return sub.groupId === selectedGroupId 
-    })
-    
+    const selectedSubgroups = subgroups.filter(sub => sub.groupId === selectedGroupId);
+
     return (
-        <>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, width: '100%' }}>
             {selectedSubgroups.map((item) => (
-                <Box key={item.id} sx={{ width: 'calc(33% - 8px)', minWidth: 300, position: 'relative' }}>
+                <Box
+                    key={item.id}
+                    sx={{
+                        width: 'calc(33.333% - 16px)',
+                        minWidth: 300,
+                        display: 'flex',
+                        flexDirection: 'column'
+                    }}
+                >
                     <SubgroupItem subgroupId={item.id} />
                 </Box>
             ))}
-        </>
+        </Box>
     );
 }
 

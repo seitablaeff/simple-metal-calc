@@ -1,11 +1,16 @@
 import { IconButton } from "@mui/material";
 import DeleteIcon from '@mui/icons-material/Delete'; 
+import useMainStore from "../../store/store";
 
-function DeleteCalculationButton() {
+interface DeleteCalculationButtonProps {
+    calculationId: number;
+}
+
+function DeleteCalculationButton({ calculationId }: DeleteCalculationButtonProps) {
+    const deleteCalculation = useMainStore((state) => state.deleteCalculation);
     
-    // TODO BE обавить логику для кнопки Удалить вычисление
     function handleDeleteCalculation(): void {
-        throw new Error("Function not implemented.");
+        deleteCalculation(calculationId);
     }
 
     return (

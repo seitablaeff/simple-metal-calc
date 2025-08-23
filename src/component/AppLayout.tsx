@@ -45,14 +45,20 @@ export default function AppLayout() {
                 component="main"
                 sx={{
                     flexGrow: 1,
-                    p: 3,
+                    p: 2,
                     position: 'relative',
-                    overflow: 'hidden',
+                    overflow: 'auto',
                 }}
             >
                 <Toolbar />
 
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, width: '100%' }}>
+                <Box sx={{ 
+                    display: 'flex', 
+                    flexWrap: 'wrap', 
+                    gap: 2, 
+                    width: '100%',
+                    minHeight: 'fit-content'
+                }}>
                     {/* Бокс для подгрупп */}
                     {/* <Box sx={{ width: 'calc(33% - 8px)', minWidth: 300 }}>
                         <DefaultSubgroupItem />

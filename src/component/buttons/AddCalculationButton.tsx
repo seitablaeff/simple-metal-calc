@@ -22,15 +22,14 @@ function AddCalculationButton({ subgroupId }: AddCalculationButtonProps) {
     return (
         <>
             <Button
-                variant="text"
+                variant="outlined"
                 fullWidth
                 startIcon={<AddIcon />}
                 onClick={handleAddCalculation}
                 sx={{
                     textTransform: 'none',
                     borderRadius: 1,
-                    backgroundColor: "#f3f4f6",
-                    color: "black"
+                    mt: 1
                 }}
             >
                 Добавить вычисление

@@ -21,6 +21,7 @@ function ChangeGroupButton() {
   // ==============================
   const selectedGroupId = useMainStore((state) => state.selectedGroupId);
   const loadGroups = useMainStore((state) => state.loadGroups);
+  const loadSubgroups = useMainStore((state) => state.loadSubgroups);
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -60,6 +61,7 @@ function ChangeGroupButton() {
   async function handleDeleteGroup(): Promise<void> {
     await deleteGroupFromDb(selectedGroupId);
     loadGroups();
+    loadSubgroups();
     handleCloseDialog();
   }
 

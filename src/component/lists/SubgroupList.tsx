@@ -9,7 +9,14 @@ function SubgroupList() {
     const selectedSubgroups = subgroups.filter(sub => sub.groupId === selectedGroupId);
 
     return (
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, width: '100%' }}>
+        <Box sx={{ 
+            display: 'flex', 
+            flexWrap: 'wrap', 
+            gap: 2, 
+            width: '100%',
+            minHeight: 'fit-content',
+            pb: 2
+        }}>
             {selectedSubgroups.map((item) => (
                 <Box
                     key={item.id}

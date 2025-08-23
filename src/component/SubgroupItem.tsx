@@ -19,17 +19,23 @@ function SubgroupItem({ subgroupId }: SubgroupItemsProps) {
     const subgroups = useMainStore((state) => state.subgroups);
 
     const currSubgroup = subgroups.find(sub => sub.id === subgroupId);
-    return (
-        <Box key={subgroupId} sx={{ width: 'calc(33% - 8px)', minWidth: 300 }}>
-            <SubgroupPaper>
-                {/* Заголовок */}
-                <Typography variant="h6">
-                    {currSubgroup?.title}
-                </Typography>
-                <DeleteSubgroupButton subgroupId={subgroupId} />
-                <Divider sx={{ my: 1 }} />
 
-                {/* Список вычислений */}
+    return (
+        <Box
+            key={subgroupId}
+            sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                minHeight: 200,
+            }}
+        >
+            <SubgroupPaper sx={{ height: '100%', display: 'flex', flexDirection: 'column', p: 2 }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
+                    <Typography variant="h6">{currSubgroup?.title}</Typography>
+                    <DeleteSubgroupButton subgroupId={subgroupId} />
+                </Box>
+                <Divider sx={{ my: 2 }} />
+
                 {calculations
                     .filter(calc => calc.subgroupId === subgroupId)
                     .map((calc) => (
@@ -41,7 +47,10 @@ function SubgroupItem({ subgroupId }: SubgroupItemsProps) {
                             result={calc.result}
                         />
                     ))}
-                <AddCalculationButton subgroupId={subgroupId} />
+
+                <Box sx={{ mt: 'auto', pt: 2 }}>
+                    <AddCalculationButton subgroupId={subgroupId} />
+                </Box>
             </SubgroupPaper>
         </Box>
     );

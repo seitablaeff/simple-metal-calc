@@ -34,32 +34,41 @@ function CalculationItem({ id, title, expression, result }: CalculationItemProps
             <Box
                 key={id}
                 sx={{
-                    p: 1.5,
+                    p: 2,
                     width: '100%',
                     borderRadius: 1,
-                    position: 'relative', // для позиционирования кнопки удаления
-                    "&:hover": {
-                        bgcolor: 'action.hover',
-                    }
+                    position: 'relative', // обязательной
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 1,
+                    flexDirection: 'column',
                 }}
             >
-                {/* Кнопка удаления — в правом верхнем углу */}
-                <Box sx={{ position: 'absolute', top: 8, right: 8, zIndex: 1 }}>
+                {/* Кнопка удаления — появляется при ховере на карточку */}
+                <Box
+                    sx={{
+                        position: 'absolute',
+                        top: 8,
+                        right: 8,
+                        zIndex: 1, // чтобы была сверху, если что
+                    }}
+                >
                     <DeleteCalculationButton calculationId={id} />
                 </Box>
 
-                <Stack spacing={1} direction="column">
-                    {/* Название — прибито слева */}
+                {/* Основной контент */}
+                <Stack spacing={2} direction="column" sx={{ flexGrow: 1, width: '100%' }}>
                     <TextField
                         size="small"
                         value={title}
                         variant="standard"
                         onChange={handleChangeTitle}
-                        sx={{ bgcolor: 'background.paper', width: 'fit-content' }}
+                        sx={{
+                            bgcolor: 'background.paper',
+                            width: 'fit-content'
+                        }}
                     />
-
-                    {/* Выражение и результат в одной строке */}
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, width: '100%' }}>
                         <TextField
                             value={expression}
                             variant="outlined"
@@ -69,13 +78,13 @@ function CalculationItem({ id, title, expression, result }: CalculationItemProps
                                 bgcolor: 'background.paper',
                                 flexGrow: 1,
                                 '& .MuiInputBase-input': {
-                                    fontSize: '20px', // или '0.875rem', '14px', '16px' и т.д.
-                                    py: '8px',        // можно подогнать вертикальные отступы
+                                    fontSize: '20px',
+                                    py: '8px',
                                 },
                             }}
                         />
-                        <Typography variant="body2" color="blue" noWrap fontSize={25}>
-                            {result} ₽
+                        <Typography variant="body2" color="blue" fontSize={25}>
+                            {String(result) + " ₽"}
                         </Typography>
                     </Box>
                 </Stack>

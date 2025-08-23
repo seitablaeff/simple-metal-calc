@@ -15,10 +15,10 @@ import AppBarCard from './AppBarCard';
 // }
 
 export default function AppLayout() {
-    const drawerWidth= useMainStore((state) => state.drawerWidth);
+    const drawerWidth = useMainStore((state) => state.drawerWidth);
     
     return (
-        <Box sx={{ display: 'flex', height: '100vh' }}>
+        <Box sx={{ display: 'flex', height: '100vh', backgroundColor: 'background.default' }}>
             {/* AppBar */}
             <AppBarCard/>
 
@@ -28,16 +28,40 @@ export default function AppLayout() {
                 anchor="left"
                 sx={{
                     width: drawerWidth,
-                    '& .MuiDrawer-paper': { width: drawerWidth },
+                    '& .MuiDrawer-paper': { 
+                        width: drawerWidth,
+                        backgroundColor: 'background.paper',
+                        borderRight: '1px solid',
+                        borderColor: 'divider',
+                        boxShadow: 2,
+                        '@media (max-width: 768px)': {
+                            width: { xs: '100%', sm: drawerWidth },
+                        }
+                    },
+                    '@media (max-width: 768px)': {
+                        width: { xs: '100%', sm: drawerWidth },
+                    }
                 }}
             >
-                <Toolbar>
+                <Toolbar sx={{ 
+                    backgroundColor: 'primary.main', 
+                    color: 'white',
+                    '& .MuiTypography-root': {
+                        fontWeight: 600,
+                    }
+                }}>
                     <Typography variant="h6">Группы</Typography>
                 </Toolbar>
-                {/* кнопка Добавить группу */}
-                <AddGroupButton />
-                {/* Список всех групп */}
-                <GroupList />
+                
+                <Box sx={{ p: { xs: 1, sm: 2 } }}>
+                    {/* кнопка Добавить группу */}
+                    <AddGroupButton />
+                    
+                    {/* Список всех групп */}
+                    <Box sx={{ mt: { xs: 2, sm: 3 } }}>
+                        <GroupList />
+                    </Box>
+                </Box>
             </Drawer>
 
             {/* Основное меню */}
@@ -45,14 +69,45 @@ export default function AppLayout() {
                 component="main"
                 sx={{
                     flexGrow: 1,
-                    p: 3,
+                    p: { xs: 2, sm: 3, md: 4 },
                     position: 'relative',
-                    overflow: 'hidden',
+                    overflow: 'auto',
+                    backgroundColor: 'background.default',
+                    backgroundImage: 'linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%)',
                 }}
             >
                 <Toolbar />
 
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, width: '100%' }}>
+                <Box sx={{ 
+                    display: 'flex', 
+                    flexDirection: 'column',
+                    gap: { xs: 2, sm: 3 }, 
+                    width: '100%',
+                    maxWidth: '100%',
+                }}>
+                    {/* Заголовок секции */}
+                    <Box sx={{ 
+                        display: 'flex', 
+                        justifyContent: 'space-between', 
+                        alignItems: 'center',
+                        mb: { xs: 1, sm: 2 }
+                    }}>
+                        <Typography 
+                            variant="h4" 
+                            sx={{ 
+                                fontWeight: 700,
+                                color: 'text.primary',
+                                background: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
+                                backgroundClip: 'text',
+                                WebkitBackgroundClip: 'text',
+                                WebkitTextFillColor: 'transparent',
+                                fontSize: { xs: '1.5rem', sm: '2rem', md: '2.125rem' },
+                            }}
+                        >
+                            Вычисления
+                        </Typography>
+                    </Box>
+
                     {/* Бокс для подгрупп */}
                     {/* <Box sx={{ width: 'calc(33% - 8px)', minWidth: 300 }}>
                         <DefaultSubgroupItem />
@@ -60,7 +115,7 @@ export default function AppLayout() {
 
                     <SubgroupList/>
                 </Box>
-            </Box >
-        </Box >
+            </Box>
+        </Box>
     );
 }

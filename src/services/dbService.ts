@@ -1,4 +1,4 @@
-import { db, type NewGroup, type NewSubgroup } from '../db/db';
+import { db, type NewCalculation, type NewGroup, type NewSubgroup } from '../db/db';
 
 // вычисления
 // достать Все вычисления
@@ -8,6 +8,17 @@ export async function getCalcultion(calculationId: string) {
 // обновить название в бд
 export async function setDbCalculationTitle(calculationId: number, newTitle: string) {
   return await db.calculations.update(calculationId, { title: newTitle })
+}
+
+export async function addCalculationToDb(new_calculation: NewCalculation) {
+  return await db.calculations.add(new_calculation);
+}
+
+export async function deleteCalculationFromDb(calculationId: number) {
+  await db.transaction('rw', db.subgroups, db.calculations, async () => {
+    // Удалить подгруппу
+    await db.subgroups.delete(calculationId);
+  });
 }
 
 export async function getAllCalculations() {

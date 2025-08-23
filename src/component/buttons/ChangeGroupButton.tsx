@@ -8,7 +8,8 @@ import {
   IconButton, 
   Menu, 
   MenuItem, 
-  TextField 
+  TextField,
+  Tooltip
 } from "@mui/material";
 import { MoreVert } from "@mui/icons-material";
 import React, { useState } from "react";
@@ -21,6 +22,7 @@ function ChangeGroupButton() {
   // ==============================
   const selectedGroupId = useMainStore((state) => state.selectedGroupId);
   const loadGroups = useMainStore((state) => state.loadGroups);
+  const loadSubgroups = useMainStore((state) => state.loadSubgroups);
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -45,6 +47,7 @@ function ChangeGroupButton() {
   // Открытие диалога подтверждения удаления
   const handleClickOpenDialog = () => {
     setOpenDialog(true);
+    handleClose(); // Закрываем меню при открытии диалога
   };
 
   // Закрытие диалога
@@ -60,12 +63,14 @@ function ChangeGroupButton() {
   async function handleDeleteGroup(): Promise<void> {
     await deleteGroupFromDb(selectedGroupId);
     loadGroups();
+    loadSubgroups();
     handleCloseDialog();
   }
 
   // TODO BE добавить логику для кнопки Изменить название вычисления
   async function handleChangeGroupTitle(): Promise<void> {
     // await deleteGroupFromDb(selectedGroupId);
+    handleClose(); // Закрываем меню
   }
 
 
@@ -76,9 +81,32 @@ function ChangeGroupButton() {
   return (
     <>
       {/* Кнопка открытия меню */}
-      <IconButton size="small" onClick={handleClick}>
-        <MoreVert fontSize="small" />
-      </IconButton>
+      <Tooltip title="Действия с группой" arrow placement="top">
+        <IconButton 
+          size="small" 
+          onClick={handleClick}
+          sx={{
+            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+            color: 'primary.main',
+            border: '1px solid',
+            borderColor: 'primary.light',
+            width: 36,
+            height: 36,
+            transition: 'all 0.2s ease-in-out',
+            '&:hover': {
+              backgroundColor: 'primary.main',
+              color: 'white',
+              transform: 'scale(1.1)',
+              boxShadow: 2,
+            },
+            '&:active': {
+              transform: 'scale(0.95)',
+            }
+          }}
+        >
+          <MoreVert fontSize="small" />
+        </IconButton>
+      </Tooltip>
 
       {/* Выпадающее меню */}
       <Menu
@@ -91,20 +119,81 @@ function ChangeGroupButton() {
             'aria-labelledby': 'basic-button',
           },
         }}
+        PaperProps={{
+          sx: {
+            borderRadius: 2,
+            boxShadow: 4,
+            mt: 1,
+          }
+        }}
       >
-        <MenuItem onClick={handleChangeGroupTitle}>Редактировать</MenuItem>
-        <MenuItem onClick={handleClickOpenDialog}>Удалить</MenuItem>
+        <MenuItem 
+          onClick={handleChangeGroupTitle}
+          sx={{ 
+            borderRadius: 1, 
+            mx: 1, 
+            my: 0.5,
+            '&:hover': {
+              backgroundColor: 'primary.light',
+              color: 'white',
+            }
+          }}
+        >
+          Редактировать
+        </MenuItem>
+        <MenuItem 
+          onClick={handleClickOpenDialog}
+          sx={{ 
+            borderRadius: 1, 
+            mx: 1, 
+            my: 0.5,
+            color: 'error.main',
+            '&:hover': {
+              backgroundColor: 'error.light',
+              color: 'white',
+            }
+          }}
+        >
+          Удалить
+        </MenuItem>
       </Menu>
 
       {/* Диалог подтверждения удаления */}
-      <Dialog open={openDialog} onClose={handleCloseDialog} maxWidth="sm" fullWidth>
-        <DialogTitle>Удалить группу?</DialogTitle>
-        <DialogActions>
-          <Button onClick={handleCloseDialog} color="inherit">
-            Нет
+      <Dialog 
+        open={openDialog} 
+        onClose={handleCloseDialog} 
+        maxWidth="sm" 
+        fullWidth
+        PaperProps={{
+          sx: {
+            borderRadius: 3,
+            boxShadow: 8,
+          }
+        }}
+      >
+        <DialogTitle sx={{ fontWeight: 600, pb: 1 }}>
+          Удалить группу?
+        </DialogTitle>
+        <DialogContent sx={{ pb: 2 }}>
+          <DialogContentText sx={{ color: 'text.secondary' }}>
+            Это действие нельзя отменить. Все подгруппы и вычисления в этой группе также будут удалены.
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions sx={{ px: 3, pb: 3, gap: 2 }}>
+          <Button 
+            onClick={handleCloseDialog} 
+            variant="outlined"
+            sx={{ borderRadius: 2, px: 3 }}
+          >
+            Отмена
           </Button>
-          <Button onClick={handleDeleteGroup} variant="contained" color="primary">
-            Да
+          <Button 
+            onClick={handleDeleteGroup} 
+            variant="contained" 
+            color="error"
+            sx={{ borderRadius: 2, px: 3 }}
+          >
+            Удалить
           </Button>
         </DialogActions>
       </Dialog>

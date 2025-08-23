@@ -1,4 +1,4 @@
-import { IconButton, Menu, MenuItem } from "@mui/material";
+import { IconButton, Menu, MenuItem, Tooltip } from "@mui/material";
 import { MoreVert } from "@mui/icons-material";
 import React from "react";
 
@@ -23,9 +23,32 @@ function ChangeSubgroupButton() {
 
     return (
         <>
-            <IconButton size="small" onClick={handleClick}>
-                <MoreVert fontSize="small" />
-            </IconButton>
+            <Tooltip title="Действия с подгруппой" arrow placement="top">
+                <IconButton 
+                    size="small" 
+                    onClick={handleClick}
+                    sx={{
+                        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                        color: 'secondary.main',
+                        border: '1px solid',
+                        borderColor: 'secondary.light',
+                        width: 32,
+                        height: 32,
+                        transition: 'all 0.2s ease-in-out',
+                        '&:hover': {
+                            backgroundColor: 'secondary.main',
+                            color: 'white',
+                            transform: 'scale(1.1)',
+                            boxShadow: 2,
+                        },
+                        '&:active': {
+                            transform: 'scale(0.95)',
+                        }
+                    }}
+                >
+                    <MoreVert fontSize="small" />
+                </IconButton>
+            </Tooltip>
 
             <Menu
                 id="basic-menu"
@@ -37,9 +60,43 @@ function ChangeSubgroupButton() {
                         'aria-labelledby': 'basic-button',
                     },
                 }}
+                PaperProps={{
+                    sx: {
+                        borderRadius: 2,
+                        boxShadow: 4,
+                        mt: 1,
+                    }
+                }}
             >
-                <MenuItem onClick={handleChangeSubgroupTitle}>Редактировать</MenuItem>
-                <MenuItem onClick={handleDeleteSubgroup}>Удалить</MenuItem>
+                <MenuItem 
+                    onClick={handleChangeSubgroupTitle}
+                    sx={{ 
+                        borderRadius: 1, 
+                        mx: 1, 
+                        my: 0.5,
+                        '&:hover': {
+                            backgroundColor: 'secondary.light',
+                            color: 'white',
+                        }
+                    }}
+                >
+                    Редактировать
+                </MenuItem>
+                <MenuItem 
+                    onClick={handleDeleteSubgroup}
+                    sx={{ 
+                        borderRadius: 1, 
+                        mx: 1, 
+                        my: 0.5,
+                        color: 'error.main',
+                        '&:hover': {
+                            backgroundColor: 'error.light',
+                            color: 'white',
+                        }
+                    }}
+                >
+                    Удалить
+                </MenuItem>
             </Menu>
         </>
     );

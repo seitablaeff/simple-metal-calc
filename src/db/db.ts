@@ -26,6 +26,8 @@ interface Calculation {
     result: number,
 }
 
+type NewCalculation = Omit<Calculation, 'id'>;
+
 const db = new Dexie('CalculatorDatabase') as Dexie & {
     calculations: EntityTable<Calculation, 'id'>,
     subgroups: EntityTable<Subgroup, 'id'>,
@@ -38,5 +40,5 @@ db.version(1).stores({
     groups: '++id, title',
 });
 
-export type { Calculation, Subgroup, Group, NewGroup, NewSubgroup }
+export type { Calculation, Subgroup, Group, NewGroup, NewSubgroup, NewCalculation }
 export { db }

@@ -7,7 +7,7 @@ import useMainStore from "../../store/store";
 function AddGroupButton() {
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState('');
-  const loadGroups= useMainStore((state) => state.loadGroups);
+  const loadGroups = useMainStore((state) => state.loadGroups);
 
   const handleClickOpen = () => {
     // дата по умолчанию
@@ -36,17 +36,41 @@ function AddGroupButton() {
         onClick={handleClickOpen}
         sx={{
           textTransform: 'none',
-          borderRadius: 1,
+          borderRadius: 3,
+          py: 1.5,
+          fontWeight: 600,
+          boxShadow: 2,
+          transition: 'all 0.2s ease-in-out',
+          '&:hover': {
+            transform: 'translateY(-1px)',
+            boxShadow: 4,
+          },
+          '&:active': {
+            transform: 'translateY(0)',
+          }
         }}
       >
         Добавить группу
       </Button>
 
-      <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
-        <DialogTitle>Добавить группу</DialogTitle>
+      <Dialog 
+        open={open} 
+        onClose={handleClose} 
+        maxWidth="sm" 
+        fullWidth
+        PaperProps={{
+          sx: {
+            borderRadius: 3,
+            boxShadow: 8,
+          }
+        }}
+      >
+        <DialogTitle sx={{ fontWeight: 600, pb: 1 }}>
+          Добавить группу
+        </DialogTitle>
 
-        <DialogContent>
-          <DialogContentText>
+        <DialogContent sx={{ pb: 2 }}>
+          <DialogContentText sx={{ mb: 2, color: 'text.secondary' }}>
             Заполните форму, чтобы добавить новую группу.
           </DialogContentText>
           <TextField
@@ -54,16 +78,30 @@ function AddGroupButton() {
             margin="dense"
             label="Название группы"
             fullWidth
-            value={title} // <-- значение из состояния
-            onChange={(e) => setTitle(e.target.value)} // <-- обновляем при вводе
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            sx={{
+              '& .MuiOutlinedInput-root': {
+                borderRadius: 2,
+              }
+            }}
           />
         </DialogContent>
 
-        <DialogActions>
-          <Button onClick={handleClose} color="inherit">
+        <DialogActions sx={{ px: 3, pb: 3, gap: 2 }}>
+          <Button 
+            onClick={handleClose} 
+            variant="outlined"
+            sx={{ borderRadius: 2, px: 3 }}
+          >
             Отмена
           </Button>
-          <Button onClick={handleAdd} variant="contained" color="primary">
+          <Button 
+            onClick={handleAdd} 
+            variant="contained" 
+            color="primary"
+            sx={{ borderRadius: 2, px: 3 }}
+          >
             Добавить
           </Button>
         </DialogActions>

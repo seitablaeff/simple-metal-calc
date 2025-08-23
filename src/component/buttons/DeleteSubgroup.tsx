@@ -1,4 +1,4 @@
-import { Button, Dialog, DialogActions, DialogTitle, IconButton } from "@mui/material";
+import { Button, Dialog, DialogActions, DialogTitle, IconButton, Tooltip } from "@mui/material";
 import DeleteIcon from '@mui/icons-material/Delete';
 import { deleteSubgroupFromDb } from "../../services/dbService";
 import useMainStore from "../../store/store";
@@ -35,17 +35,62 @@ function DeleteSubgroupButton({ subgroupId }: deleteSubgroupButtonProps) {
 
     return (
         <>
-            <IconButton size="small" onClick={handleClickOpenDialog}>
-                <DeleteIcon fontSize="small" />
-            </IconButton>
-            <Dialog open={openDialog} onClose={handleCloseDialog} maxWidth="sm" fullWidth>
-                <DialogTitle>Удалить подгруппу?</DialogTitle>
-                <DialogActions>
-                    <Button onClick={handleCloseDialog} color="inherit">
-                        Нет
+            <Tooltip title="Удалить подгруппу" arrow placement="top">
+                <IconButton 
+                    size="small" 
+                    onClick={handleClickOpenDialog}
+                    sx={{
+                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                        color: 'error.main',
+                        border: '1px solid',
+                        borderColor: 'error.light',
+                        width: 36,
+                        height: 36,
+                        transition: 'all 0.2s ease-in-out',
+                        '&:hover': {
+                            backgroundColor: 'error.main',
+                            color: 'white',
+                            transform: 'scale(1.1)',
+                            boxShadow: 2,
+                        },
+                        '&:active': {
+                            transform: 'scale(0.95)',
+                        }
+                    }}
+                >
+                    <DeleteIcon fontSize="small" />
+                </IconButton>
+            </Tooltip>
+            <Dialog 
+                open={openDialog} 
+                onClose={handleCloseDialog} 
+                maxWidth="sm" 
+                fullWidth
+                PaperProps={{
+                    sx: {
+                        borderRadius: 3,
+                        boxShadow: 8,
+                    }
+                }}
+            >
+                <DialogTitle sx={{ fontWeight: 600, pb: 1 }}>
+                    Удалить подгруппу?
+                </DialogTitle>
+                <DialogActions sx={{ px: 3, pb: 3, gap: 2 }}>
+                    <Button 
+                        onClick={handleCloseDialog} 
+                        variant="outlined"
+                        sx={{ borderRadius: 2, px: 3 }}
+                    >
+                        Отмена
                     </Button>
-                    <Button onClick={handleDeleteSubgroup} variant="contained" color="primary">
-                        Да
+                    <Button 
+                        onClick={handleDeleteSubgroup} 
+                        variant="contained" 
+                        color="error"
+                        sx={{ borderRadius: 2, px: 3 }}
+                    >
+                        Удалить
                     </Button>
                 </DialogActions>
             </Dialog>

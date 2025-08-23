@@ -37,7 +37,7 @@ const useMainStore = create<MainStore>((set, get) => ({
     groups: [],
     calculationTitle: "Введите вычисление",
     drawerWidth: 240,
-    selectedGroupId: 1,
+    selectedGroupId: 0,
     setSelectedGroup: (groupId: number) => {
         set({ selectedGroupId: groupId })
     },

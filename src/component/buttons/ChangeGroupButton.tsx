@@ -1,92 +1,115 @@
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, IconButton, Menu, MenuItem, TextField } from "@mui/material";
+import { 
+  Button, 
+  Dialog, 
+  DialogActions, 
+  DialogContent, 
+  DialogContentText, 
+  DialogTitle, 
+  IconButton, 
+  Menu, 
+  MenuItem, 
+  TextField 
+} from "@mui/material";
 import { MoreVert } from "@mui/icons-material";
 import React, { useState } from "react";
 import useMainStore from "../../store/store";
 import { deleteGroupFromDb } from "../../services/dbService";
 
 function ChangeGroupButton() {
-    const selectedGroupId = useMainStore((state) => state.selectedGroupId);
-    const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-    const open = Boolean(anchorEl);
-    const handleClick = (event: React.MouseEvent<HTMLElement>) => {
-        setAnchorEl(event.currentTarget);
-    };
-    const handleClose = () => {
-        setAnchorEl(null);
-    };
+  // ==============================
+  // Состояние
+  // ==============================
+  const selectedGroupId = useMainStore((state) => state.selectedGroupId);
+  const loadGroups = useMainStore((state) => state.loadGroups);
 
-    const [openDialog, setOpenDialog] = useState(false);
-    const loadGroups = useMainStore((state) => state.loadGroups);
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
 
-    const handleClickOpenDialog = () => {
-        // При открытии диалога — устанавливаем дату по умолчанию
-        setOpenDialog(true);
-    };
+  const [openDialog, setOpenDialog] = useState(false);
 
-    const handleCloseDialog = () => {
-        setOpenDialog(false);
-    };
 
-    // TODO BE добавить логику для кнопки Удалить вычисление
-    async function handleDeleteGroup(): Promise<void> {
-        await deleteGroupFromDb(selectedGroupId);
-        loadGroups();
-        handleCloseDialog();
-    }
-    // TODO BE добаавить логику для кнопки Изменить название вычисления
-    async function handleChangeGroupTitle(): Promise<void> {
-        // await deleteGroupFromDb(selectedGroupId);
-    }
+  // ==============================
+  // Обработчики открытия/закрытия
+  // ==============================
 
-    return (
-        <>
-            <IconButton size="small" onClick={handleClick}>
-                <MoreVert fontSize="small" />
-            </IconButton>
+  // Открытие выпадающего меню
+  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
 
-            <Menu
-                id="basic-menu"
-                anchorEl={anchorEl}
-                open={open}
-                onClose={handleClose}
-                slotProps={{
-                    list: {
-                        'aria-labelledby': 'basic-button',
-                    },
-                }}
-            >
-                <MenuItem onClick={handleChangeGroupTitle}>Редактировать</MenuItem>
-                <MenuItem onClick={handleClickOpenDialog}>Удалить</MenuItem>
-            </Menu>
+  // Закрытие выпадающего меню
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
 
-            <Dialog open={openDialog} onClose={handleCloseDialog} maxWidth="sm" fullWidth>
-                    <DialogTitle>Удалить группу?</DialogTitle>
-            
-                    {/* <DialogContent>
-                      { <DialogContentText>
-                        Заполните форму, чтобы добавить новую группу.
-                      </DialogContentText>}
-                      <TextField
-                        autoFocus
-                        margin="dense"
-                        label="Название группы"
-                        fullWidth
-                        value={title} // <-- значение из состояния
-                        onChange={(e) => setTitle(e.target.value)} // <-- обновляем при вводе
-                      />
-                    </DialogContent> */}
-            
-                    <DialogActions>
-                      <Button onClick={handleCloseDialog} color="inherit">
-                        Нет
-                      </Button>
-                      <Button onClick={handleDeleteGroup} variant="contained" color="primary">
-                        Да
-                      </Button>
-                    </DialogActions>
-                  </Dialog>
-        </>
-    );
+  // Открытие диалога подтверждения удаления
+  const handleClickOpenDialog = () => {
+    setOpenDialog(true);
+  };
+
+  // Закрытие диалога
+  const handleCloseDialog = () => {
+    setOpenDialog(false);
+  };
+
+
+  // ==============================
+  // Логика взаимодействия с бэкендом
+  // ==============================
+  
+  async function handleDeleteGroup(): Promise<void> {
+    await deleteGroupFromDb(selectedGroupId);
+    loadGroups();
+    handleCloseDialog();
+  }
+
+  // TODO BE добавить логику для кнопки Изменить название вычисления
+  async function handleChangeGroupTitle(): Promise<void> {
+    // await deleteGroupFromDb(selectedGroupId);
+  }
+
+
+  // ==============================
+  // JSX: Компоненты UI
+  // ==============================
+
+  return (
+    <>
+      {/* Кнопка открытия меню */}
+      <IconButton size="small" onClick={handleClick}>
+        <MoreVert fontSize="small" />
+      </IconButton>
+
+      {/* Выпадающее меню */}
+      <Menu
+        id="basic-menu"
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+        slotProps={{
+          list: {
+            'aria-labelledby': 'basic-button',
+          },
+        }}
+      >
+        <MenuItem onClick={handleChangeGroupTitle}>Редактировать</MenuItem>
+        <MenuItem onClick={handleClickOpenDialog}>Удалить</MenuItem>
+      </Menu>
+
+      {/* Диалог подтверждения удаления */}
+      <Dialog open={openDialog} onClose={handleCloseDialog} maxWidth="sm" fullWidth>
+        <DialogTitle>Удалить группу?</DialogTitle>
+        <DialogActions>
+          <Button onClick={handleCloseDialog} color="inherit">
+            Нет
+          </Button>
+          <Button onClick={handleDeleteGroup} variant="contained" color="primary">
+            Да
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </>
+  );
 }
 
 export default ChangeGroupButton;

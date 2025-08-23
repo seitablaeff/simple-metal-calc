@@ -2,6 +2,7 @@ import { Box, Typography, Divider, Paper, styled } from "@mui/material"
 import CalculationItem from "./CalculationItem"
 import useMainStore from "../store/store";
 import AddCalculationButton from "./buttons/AddCalculationButton";
+import DeleteSubgroupButton from "./buttons/DeleteSubgroup";
 
 const SubgroupPaper = styled(Paper)(({ theme }) => ({
     ...theme.typography.body2,
@@ -17,21 +18,21 @@ function SubgroupItem({ subgroupId }: SubgroupItemsProps) {
     const calculations = useMainStore((state) => state.calculations);
     const subgroups = useMainStore((state) => state.subgroups);
 
-    const currSubgroup = subgroups.find(sub => sub.id === subgroupId);
-
+    const currSubgroup = subgroups.find(sub => sub.id === subgroupId) ;
     return (
         <Box key={subgroupId} sx={{ width: 'calc(33% - 8px)', minWidth: 300 }}>
             <SubgroupPaper>
                 {/* Заголовок */}
                 <Typography variant="h6">
-                    {currSubgroup?.title || "Подгруппа не найдена"}
+                    {currSubgroup?.title }
                 </Typography>
 
                 <Divider sx={{ my: 1 }} />
+                <DeleteSubgroupButton subgroupId={subgroupId}/>
 
                 {/* Список вычислений */}
                 {calculations
-                    .filter(calc => calc.subgroupId === subgroupId) // ✅ правильно
+                    .filter(calc => calc.subgroupId === subgroupId)
                     .map((calc) => (
                         <CalculationItem
                             key={calc.id}

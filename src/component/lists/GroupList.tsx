@@ -11,11 +11,12 @@ function GroupList() {
     const loadGroups = useMainStore((state) => state.loadGroups);
     const setSelectedGroup = useMainStore((state) => state.setSelectedGroup);
 
-    useEffect(() => {
-        (async () => {
-            loadGroups();
-        })();
-    }, []);
+    // Убираем дублирующий useEffect
+    // useEffect(() => {
+    //     (async () => {
+    //         loadGroups();
+    //     })();
+    // }, []);
 
     // TODO BE добавить логику переключения групп
     const handleListItemClick = (_event: React.MouseEvent, groupId: number) => {

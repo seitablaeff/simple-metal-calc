@@ -69,6 +69,12 @@ const useMainStore = create<MainStore>((set, get) => ({
     loadGroups: async () => {
         let new_groups = await getAllGroups()
         set({ groups: new_groups })
+        
+        // Автоматически выбираем первую группу, если ничего не выбрано
+        if (new_groups.length > 0 && get().selectedGroupId === 0) {
+            set({ selectedGroupId: new_groups[0].id });
+        }
+        
         return new_groups;
     },
     loadSubgroups: async () => {

@@ -5,11 +5,13 @@ import { useEffect } from 'react';
 
 function App() {
   const loadCalculations = useMainStore((state) => state.loadCalculations);
-  const loadGroups= useMainStore((state) => state.loadGroups);
+  const loadGroups = useMainStore((state) => state.loadGroups);
+  const loadSubgroups = useMainStore((state) => state.loadSubgroups);
 
   useEffect(() => {
     loadCalculations();
     loadGroups();
+    loadSubgroups();
   }, []);
   
 

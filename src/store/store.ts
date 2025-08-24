@@ -3,24 +3,13 @@ import type { Calculation, Group, Subgroup } from "../db/db";
 import { getAllCalculations, getAllGroups, getAllSubgroups, setDbCalculationTitle, addCalculationToDB, deleteCalculationFromDB } from "../services/dbService";
 
 interface MainStore {
-    // groups: Group[],
-    // currentGroupId: string,
-
-    // addGroup: () => void,
-    // deleteGroup: () => void,
-
-    // addSubgroup: () => void,
-    // deleteSubgroup: () => void,
-    // TODO функция setCalculation должна обновлять вычислять и обновлять результат в компоненте и в бд  
-    // setCalculation: () => void,
-    // TODO функция setExpression должна обновлять выражение и в компоненте, и в бд
-    // все вычисления, взятые из бд
     calculations: Calculation[],
     subgroups: Subgroup[],
     groups: Group[],
     selectedGroupId: number,
+    // updateSubgroupTotal: (subgroupId: number) => void,
     setSelectedGroup: (groupId: number) => void, 
-    // загружает вычисления в calculations
+    // загружает все
     loadCalculations: () => void,
     loadSubgroups: () => void,
     loadGroups: () => void,
@@ -40,6 +29,10 @@ const useMainStore = create<MainStore>((set, get) => ({
     calculationTitle: "Введите вычисление",
     drawerWidth: 240,
     selectedGroupId: 0,
+    // updateSubgroupTotal: (subgroupId: number) => {
+    //     const currCalculationResults = getSubgroupCalculationsResults(subgroupId);
+        
+    // },
     setSelectedGroup: (groupId: number) => {
         set({ selectedGroupId: groupId })
     },

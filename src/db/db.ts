@@ -12,7 +12,8 @@ type NewGroup = Omit<Group, 'id'>;
 interface Subgroup {
     id: number,
     groupId: number,
-    title: string
+    title: string,
+    total: number
 }
 
 type NewSubgroup = Omit<Subgroup, 'id'>;
@@ -34,7 +35,7 @@ const db = new Dexie('CalculatorDatabase') as Dexie & {
 
 db.version(1).stores({
     calculations: '++id, subgroupId, title, expression, result',
-    subgroups: '++id, groupId, title',
+    subgroups: '++id, groupId, title, total',
     groups: '++id, title',
 });
 

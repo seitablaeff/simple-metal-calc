@@ -3,33 +3,13 @@ import { create, all } from 'mathjs';
 const math = create(all);
 const parser = math.parser();
 
-/* возвращает true, если выражение валидно, false в ином случае */
-export function isMathValid(expression: string) {
-    let result = NaN;
-
+export function mathEvaluate(expression: string): number {
     try {
-        result = parser.evaluate(expression)
-    }
-    catch (error: unknown) {
-        console.log(error);
-        return false;
-    }
-    if (!isNaN(result)) {
-        return true;
-    }
-}
-
-/* возвращает вычисленное значение, если валидно, NaN в ином случае */
-export function mathEvaluate(expression: string) {
-    let result = NaN;
-    if (isMathValid(expression)) {
-        try {
-            result = parser.evaluate(expression)
-        }
-        catch (error: unknown) {
-            console.log(error);
-        }
-
-        return Number(result);
+        const result = parser.evaluate(expression);
+        const num = Number(result);
+        if (isNaN(num)) return NaN;
+        return Math.round(num * 100) / 100;
+    } catch (error) {
+        return NaN;
     }
 }

@@ -2,7 +2,7 @@ import { Box, Typography, Divider, Paper, styled } from "@mui/material"
 import CalculationItem from "./CalculationItem"
 import useMainStore from "../store/store";
 import AddCalculationButton from "./buttons/AddCalculationButton";
-import DeleteSubgroupButton from "./buttons/DeleteSubgroup";
+import ChangeSubgroupButton from "./buttons/ChangeSubgroupButton";
 
 const SubgroupPaper = styled(Paper)(({ theme }) => ({
     ...theme.typography.body2,
@@ -32,7 +32,7 @@ function SubgroupItem({ subgroupId }: SubgroupItemsProps) {
             <SubgroupPaper sx={{ height: '100%', display: 'flex', flexDirection: 'column', p: 2 }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
                     <Typography variant="h6">{currSubgroup?.title}</Typography>
-                    <DeleteSubgroupButton subgroupId={subgroupId} />
+                    <ChangeSubgroupButton subgroupId={subgroupId} />
                 </Box>
                 <Divider sx={{ my: 2 }} />
 
@@ -48,8 +48,17 @@ function SubgroupItem({ subgroupId }: SubgroupItemsProps) {
                         />
                     ))}
 
-                <Box sx={{ mt: 'auto', pt: 2 }}>
+                <Box sx={{ mt: 'auto' }}>
                     <AddCalculationButton subgroupId={subgroupId} />
+                </Box>
+                <Box sx={{ width: "100%", display: "flex", justifyContent: "flex-end", pt: 2 }}>
+                    <Typography
+                        variant="body2"
+                        color="red"
+                        fontSize={25}
+                    >
+                        Всего: {currSubgroup?.total}
+                    </Typography>
                 </Box>
             </SubgroupPaper>
         </Box>

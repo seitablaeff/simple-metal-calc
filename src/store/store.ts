@@ -54,11 +54,13 @@ const useMainStore = create<MainStore>((set, get) => ({
         });
         // Обновляем состояние после добавления
         await get().loadCalculations();
+        await get().loadSubgroups();
     },
     deleteCalculation: async (calculationId: number) => {
         await deleteCalculationFromDB(calculationId);
         // Обновляем состояние после удаления
         await get().loadCalculations();
+        await get().loadSubgroups();
     },
     loadCalculations: async () => {
         let new_calculations = await getAllCalculations()

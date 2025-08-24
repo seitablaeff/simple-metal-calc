@@ -57,7 +57,25 @@ function SubgroupItem({ subgroupId }: SubgroupItemsProps) {
                         color="red"
                         fontSize={25}
                     >
-                        Всего: {currSubgroup?.total}
+                        Всего: {new Intl.NumberFormat('ru-RU').format(currSubgroup?.total || 0)} ₽
+                    </Typography>
+                </Box>
+                <Box sx={{ width: "100%", display: "flex", justifyContent: "flex-end", pt: 1 }}>
+                    <Typography
+                        variant="body2"
+                        color="text.secondary"
+                        fontSize={16}
+                    >
+                        С НДС: {new Intl.NumberFormat('ru-RU').format((currSubgroup?.total || 0) * 1.12)} ₽
+                    </Typography>
+                </Box>
+                <Box sx={{ width: "100%", display: "flex", justifyContent: "flex-end", pt: 1 }}>
+                    <Typography
+                        variant="body2"
+                        color="text.secondary"
+                        fontSize={16}
+                    >
+                        Без НДС: {new Intl.NumberFormat('ru-RU').format((currSubgroup?.total || 0) * 1.06)} ₽
                     </Typography>
                 </Box>
             </SubgroupPaper>

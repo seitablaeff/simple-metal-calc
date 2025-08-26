@@ -3,6 +3,7 @@ import DeleteCalculationButton from "./buttons/DeleteCalculationButton";
 import { useState } from "react";
 import { setDbCalculationExpression, setDbCalculationResult, setDbCalculationTitle } from "../services/dbService";
 import { mathEvaluate } from "../services/calculationService";
+import useMainStore from "../store/store";
 
 interface CalculationItemProps {
     id: number;
@@ -16,17 +17,6 @@ function CalculationItem({ id, title, expression, result }: CalculationItemProps
     const [localExpression, setLocalExpression] = useState(expression);
     const [lastValidResult, setLastValidResult] = useState<number>(result);
 
-    // Обновляем выражение и запоминаем валидный результат
-    const handleChangeExpression = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const newExpr = event.target.value;
-        setLocalExpression(newExpr);
-
-        const calculated = mathEvaluate(newExpr);
-        if (isFinite(calculated)) {
-            setLastValidResult(calculated);
-        }
-    };
-
     // Сохранение названия
     const handleSaveTitle = async (newTitle: string) => {
         setLocalTitle(newTitle);
@@ -39,6 +29,17 @@ function CalculationItem({ id, title, expression, result }: CalculationItemProps
         }
     };
 
+    // Обновляем выражение и запоминаем валидный результат
+    const handleChangeExpression = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const newExpr = event.target.value;
+        setLocalExpression(newExpr);
+
+        const calculated = mathEvaluate(newExpr);
+        if (isFinite(calculated)) {
+            setLastValidResult(calculated);
+        }
+    };
+
     // Сохранение выражения и результата
     const handleSaveExpression = async (newExpression: string) => {
         const calculated = mathEvaluate(newExpression);
@@ -47,6 +48,9 @@ function CalculationItem({ id, title, expression, result }: CalculationItemProps
         setLocalExpression(newExpression);
         await setDbCalculationExpression(id, newExpression);
         await setDbCalculationResult(id, finalResult);
+
+        // 🔥 Принудительно обновляем subgroups в store
+        await useMainStore.getState().loadSubgroups();
     };
 
     const handleKeyDownExpression = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -55,7 +59,6 @@ function CalculationItem({ id, title, expression, result }: CalculationItemProps
         }
     };
 
-    // Что показываем как результат
     const calculatedResult = mathEvaluate(localExpression);
     const displayResult = isFinite(calculatedResult) ? calculatedResult : lastValidResult;
 

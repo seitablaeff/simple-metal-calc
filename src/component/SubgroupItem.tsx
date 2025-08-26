@@ -1,8 +1,10 @@
-import { Box, Typography, Divider, Paper, styled } from "@mui/material"
+import { Box, Typography, Divider, Paper, styled, TextField } from "@mui/material"
 import CalculationItem from "./CalculationItem"
 import useMainStore from "../store/store";
 import AddCalculationButton from "./buttons/AddCalculationButton";
 import ChangeSubgroupButton from "./buttons/ChangeSubgroupButton";
+import { useState } from "react";
+import { setDbSubgroupTitle } from "../services/dbService";
 
 const SubgroupPaper = styled(Paper)(({ theme }) => ({
     ...theme.typography.body2,
@@ -16,9 +18,21 @@ interface SubgroupItemsProps {
 
 function SubgroupItem({ subgroupId }: SubgroupItemsProps) {
     const calculations = useMainStore((state) => state.calculations);
-    const subgroups = useMainStore((state) => state.subgroups);
-
+    const subgroups = useMainStore((state) => state.subgroups); 
     const currSubgroup = subgroups.find(sub => sub.id === subgroupId);
+    const [localTitle, setLocalTitle] = useState(currSubgroup?.title || '');
+
+    // Сохранение названия
+    const handleSaveTitle = async (newTitle: string) => {
+        setLocalTitle(newTitle);
+        await setDbSubgroupTitle(subgroupId, newTitle);
+    };
+
+    const handleKeyDownTitle = (event: React.KeyboardEvent<HTMLInputElement>) => {
+        if (event.key === "Enter") {
+            handleSaveTitle(localTitle);
+        }
+    };
 
     return (
         <Box
@@ -31,7 +45,12 @@ function SubgroupItem({ subgroupId }: SubgroupItemsProps) {
         >
             <SubgroupPaper sx={{ height: '100%', display: 'flex', flexDirection: 'column', p: 2 }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-                    <Typography variant="h6">{currSubgroup?.title}</Typography>
+                    <TextField
+                        value={localTitle}
+                        onChange={(e) => setLocalTitle(e.target.value)}
+                        onBlur={() => handleSaveTitle(localTitle)}
+                        onKeyDown={handleKeyDownTitle}
+                    ></TextField>
                     <ChangeSubgroupButton subgroupId={subgroupId} />
                 </Box>
                 <Divider sx={{ my: 2 }} />
@@ -66,7 +85,7 @@ function SubgroupItem({ subgroupId }: SubgroupItemsProps) {
                         color="text.secondary"
                         fontSize={16}
                     >
-                        С НДС: {new Intl.NumberFormat('ru-RU').format((currSubgroup?.total || 0) * 1.12)} ₽
+                        Без НДС: {new Intl.NumberFormat('ru-RU').format((currSubgroup?.total || 0) * 1.06)} ₽
                     </Typography>
                 </Box>
                 <Box sx={{ width: "100%", display: "flex", justifyContent: "flex-end", pt: 1 }}>
@@ -75,7 +94,7 @@ function SubgroupItem({ subgroupId }: SubgroupItemsProps) {
                         color="text.secondary"
                         fontSize={16}
                     >
-                        Без НДС: {new Intl.NumberFormat('ru-RU').format((currSubgroup?.total || 0) * 1.06)} ₽
+                        С НДС: {new Intl.NumberFormat('ru-RU').format((currSubgroup?.total || 0) * 1.12)} ₽
                     </Typography>
                 </Box>
             </SubgroupPaper>

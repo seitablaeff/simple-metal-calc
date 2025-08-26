@@ -63,6 +63,10 @@ export async function addSubgroupToDb(newSubgroup: NewSubgroup) {
   return await db.subgroups.add({ ...newSubgroup, total: 0 }); // новый total = 0
 }
 
+export async function setDbSubgroupTitle(subgroupId: number, newTitle: string) {
+  await db.subgroups.update(subgroupId, { title: newTitle });
+}
+
 export async function deleteSubgroupFromDb(subgroupId: number) {
   await db.transaction('rw', db.subgroups, db.calculations, async () => {
     // Удаляем все вычисления подгруппы

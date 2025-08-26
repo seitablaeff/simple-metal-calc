@@ -7,10 +7,10 @@ import useMainStore from "../../store/store";
 function AddGroupButton() {
   const [open, setOpen] = useState(false);
   const [title, setTitle] = useState('');
-  const loadGroups= useMainStore((state) => state.loadGroups);
+  const loadGroups = useMainStore((state) => state.loadGroups);
 
   const handleClickOpen = () => {
-    // дата по умолчанию
+    // При открытии диалога — устанавливаем дату по умолчанию
     setTitle(new Date().toLocaleDateString());
     setOpen(true);
   };
@@ -20,6 +20,7 @@ function AddGroupButton() {
   };
 
   const handleAdd = () => {
+    // Используем то, что ввёл пользователь (или дата, если не менял)
     if (title.trim()) {
       addGroupToDb({ title });
       loadGroups();

@@ -72,7 +72,6 @@ export async function deleteSubgroupFromDb(subgroupId: number) {
   });
 }
 
-// 🔥 Главная функция: пересчитывает и обновляет total
 export async function updateSubgroupTotal(subgroupId: number) {
   const calculations = await db.calculations
     .where('subgroupId')
@@ -83,6 +82,10 @@ export async function updateSubgroupTotal(subgroupId: number) {
 
   await db.subgroups.update(subgroupId, { total });
 }
+
+export async function setDbSubgroupTitle(subgroupId: number, newTitle: string) {
+  await db.subgroups.update(subgroupId, {title: newTitle})
+} 
 
 // группы
 

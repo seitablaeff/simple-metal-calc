@@ -2,6 +2,7 @@ import { CssBaseline } from '@mui/material';
 import AppLayout from './component/AppLayout';
 import useMainStore from './store/store';
 import { useEffect } from 'react';
+import './styles/App.css';
 
 function App() {
   const loadCalculations = useMainStore((state) => state.loadCalculations);

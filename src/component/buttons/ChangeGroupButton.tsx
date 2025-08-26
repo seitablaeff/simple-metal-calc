@@ -15,11 +15,15 @@ import React, { useState } from "react";
 import useMainStore from "../../store/store";
 import { deleteGroupFromDb } from "../../services/dbService";
 
-function ChangeGroupButton() {
+interface ChangeGroupButtonProps {
+  groupId: number
+}
+
+function ChangeGroupButton({groupId} : ChangeGroupButtonProps) {
   // ==============================
   // Состояние
   // ==============================
-  const selectedGroupId = useMainStore((state) => state.selectedGroupId);
+  // const selectedGroupId = useMainStore((state) => state.selectedGroupId);
   const loadGroups = useMainStore((state) => state.loadGroups);
   const loadSubgroups = useMainStore((state) => state.loadSubgroups);
 
@@ -59,7 +63,7 @@ function ChangeGroupButton() {
   // ==============================
   
   async function handleDeleteGroup(): Promise<void> {
-    await deleteGroupFromDb(selectedGroupId);
+    await deleteGroupFromDb(groupId);
     loadGroups();
     loadSubgroups();
     handleCloseDialog();

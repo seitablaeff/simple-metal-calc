@@ -1,4 +1,4 @@
-import { Box } from "@mui/material";
+import { Grid } from "@mui/material";
 import useMainStore from "../../store/store";
 import SubgroupItem from "../SubgroupItem"
 
@@ -9,7 +9,7 @@ function SubgroupList() {
     const selectedSubgroups = subgroups.filter(sub => sub.groupId === selectedGroupId);
 
     return (
-        <Box sx={{ 
+        <Grid size={6} sx={{ 
             display: 'flex', 
             flexWrap: 'wrap', 
             gap: 2, 
@@ -18,19 +18,20 @@ function SubgroupList() {
             pb: 2
         }}>
             {selectedSubgroups.map((item) => (
-                <Box
+                <Grid
                     key={item.id}
                     sx={{
-                        width: 'calc(33.333% - 16px)',
-                        minWidth: 300,
+                        width: 'calc(50% - 16px)',
+                        minWidth: "45%",
                         display: 'flex',
-                        flexDirection: 'column'
+                        flexDirection: 'column',
+                        height: '100%'
                     }}
                 >
                     <SubgroupItem subgroupId={item.id} />
-                </Box>
+                </Grid>
             ))}
-        </Box>
+        </Grid>
     );
 }
 

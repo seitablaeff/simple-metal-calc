@@ -48,6 +48,7 @@ export default function AppLayout() {
                     p: 2,
                     position: 'relative',
                     overflow: 'auto',
+                    bgcolor: "grey.200"
                 }}
             >
                 <Toolbar />

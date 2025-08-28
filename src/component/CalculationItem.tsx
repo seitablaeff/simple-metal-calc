@@ -1,4 +1,4 @@
-import { Box, TextField, Stack, Typography } from "@mui/material";
+import { Box, TextField, Typography, alpha } from "@mui/material";
 import DeleteCalculationButton from "./buttons/DeleteCalculationButton";
 import { useState } from "react";
 import {
@@ -25,11 +25,14 @@ function CalculationItem({
   const [localTitle, setLocalTitle] = useState(title);
   const [localExpression, setLocalExpression] = useState(expression);
   const [lastValidResult, setLastValidResult] = useState<number>(result);
+  const [isTitleFocused, setIsTitleFocused] = useState(false);
+  const [isExprFocused, setIsExprFocused] = useState(false);
 
   // Сохранение названия
   const handleSaveTitle = async (newTitle: string) => {
     setLocalTitle(newTitle);
     await setDbCalculationTitle(id, newTitle);
+    setIsTitleFocused(false);
   };
 
   const handleKeyDownTitle = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -38,10 +41,7 @@ function CalculationItem({
     }
   };
 
-  // Обновляем выражение и запоминаем валидный результат
-  const handleChangeExpression = (
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
+  const handleChangeExpression = (event: React.ChangeEvent<HTMLInputElement>) => {
     const newExpr = event.target.value;
     setLocalExpression(newExpr);
 
@@ -51,7 +51,6 @@ function CalculationItem({
     }
   };
 
-  // Сохранение выражения и результата
   const handleSaveExpression = async (newExpression: string) => {
     const calculated = mathEvaluate(newExpression);
     const finalResult = isFinite(calculated) ? calculated : lastValidResult;
@@ -60,8 +59,8 @@ function CalculationItem({
     await setDbCalculationExpression(id, newExpression);
     await setDbCalculationResult(id, finalResult);
 
-    // 🔥 Принудительно обновляем subgroups в store
     await useMainStore.getState().loadSubgroups();
+    setIsExprFocused(false);
   };
 
   const handleKeyDownExpression = (
@@ -79,68 +78,115 @@ function CalculationItem({
 
   return (
     <Box
-      key={id}
       sx={{
         p: 2,
         width: "100%",
-        borderRadius: 1,
+        borderRadius: 2,
         position: "relative",
+        transition: "all 0.2s",
         "&:hover": {
           bgcolor: "action.hover",
+          boxShadow: 1,
         },
-        display: "flex",
-        alignItems: "center",
-        gap: 1,
-        flexDirection: "column",
+        bgcolor: "background.default",
+        border: "1px solid",
+        borderColor: "divider",
       }}
     >
       {/* Кнопка удаления */}
-      <Box sx={{ position: "absolute", top: 8, right: 8, zIndex: 1 }}>
+      <Box sx={{ position: "absolute", top: 8, right: 8, zIndex: 2 }}>
         <DeleteCalculationButton calculationId={id} />
       </Box>
 
       {/* Основной контент */}
-      <Stack spacing={1} direction="column" sx={{ flexGrow: 1, width: "100%" }}>
-        {/* Поле названия */}
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+        {/* Заголовок */}
         <TextField
-          size="small"
           value={localTitle}
           variant="standard"
           onChange={(e) => setLocalTitle(e.target.value)}
           onBlur={() => handleSaveTitle(localTitle)}
           onKeyDown={handleKeyDownTitle}
+          onFocus={() => setIsTitleFocused(true)}
+          placeholder="Введите название"
           sx={{
-            bgcolor: "background.paper",
-            width: "fit-content",
+            fontWeight: 600,
+            fontSize: "1.2rem",
+            "& .MuiInput-root": {
+              "&:before, &:after, &:hover:before": {
+                borderBottom: isTitleFocused
+                  ? `2px solid ${alpha("#1976d2", 0.5)}`
+                  : "1px solid",
+                transition: "border-color 0.2s",
+              },
+            },
+            "& .MuiInput-input": {
+              fontSize: "1.2rem",
+              fontWeight: 600,
+              color: "text.primary",
+              py: 0.5,
+            },
+            "& .MuiInputBase-input::placeholder": {
+              color: "text.secondary",
+              opacity: 0.6,
+            },
           }}
         />
 
-        {/* Поле выражения */}
+        {/* Выражение */}
         <TextField
           value={localExpression}
           variant="outlined"
           onChange={handleChangeExpression}
           onBlur={() => handleSaveExpression(localExpression)}
           onKeyDown={handleKeyDownExpression}
+          onFocus={() => setIsExprFocused(true)}
+          placeholder="2 + 2 * 3"
           sx={{
-            bgcolor: "background.paper",
-            width: "100%",
+            "& .MuiOutlinedInput-root": {
+              bgcolor: isExprFocused
+                ? alpha("#1976d2", 0.05)
+                : "background.paper",
+              borderRadius: 1,
+              transition: "all 0.2s",
+              "& fieldset": {
+                borderColor: isExprFocused ? "#1976d2" : "divider",
+                borderWidth: isExprFocused ? "2px" : "1px",
+              },
+              "&:hover fieldset": {
+                borderColor: isExprFocused ? "#1976d2" : "text.primary",
+              },
+            },
             "& .MuiInputBase-input": {
               fontSize: "20px",
-              py: "8px",
+              py: "10px",
+              px: 1.5,
+              fontWeight: 500,
             },
           }}
         />
 
-        {/* Результат — следующей строкой, справа */}
+        {/* Результат — справа, с цветом и форматированием */}
         <Box
-          sx={{ width: "100%", display: "flex", justifyContent: "flex-end" }}
+          sx={{
+            display: "flex",
+            justifyContent: "flex-end",
+            mt: 0.5,
+          }}
         >
-          <Typography variant="body2" color="blue" fontSize={25}>
+          <Typography
+            variant="body1"
+            sx={{
+              fontSize: "24px",
+              fontWeight: 600,
+              color: "blue",
+              textAlign: "right",
+            }}
+          >
             {new Intl.NumberFormat("ru-RU").format(displayResult)} ₽
           </Typography>
         </Box>
-      </Stack>
+      </Box>
     </Box>
   );
 }
